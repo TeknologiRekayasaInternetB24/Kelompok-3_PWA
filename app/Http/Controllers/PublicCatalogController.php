@@ -224,7 +224,15 @@ class PublicCatalogController extends Controller
 
     public function promos()
     {
-        $promos = Promo::where('is_active', true)->latest()->get();
+        $today = now('Asia/Jakarta')->toDateString();
+        $promos = Promo::with(['product', 'category'])
+            ->where('is_active', true)
+            ->where(function ($q) use ($today) {
+                $q->whereNull('end_date')->orWhereDate('end_date', '>=', $today);
+            })
+            ->latest()
+            ->get();
+
         return view('public.promos', compact('promos'));
     }
 }

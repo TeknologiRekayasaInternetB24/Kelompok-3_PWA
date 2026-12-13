@@ -3,7 +3,7 @@
 @section('title', 'Pengumuman Toko & Status Libur - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header & Actions -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -280,13 +280,13 @@
                 <span class="text-[11px] font-bold text-espresso-deep">Info Umum</span>
               </label>
 
-              <label id="typeCard_promo" onclick="setAnnouncementType('promo')" class="announcement-type-card flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 border-border-delicate bg-white hover:bg-surface-cream cursor-pointer text-center transition-all select-none">
+              <label id="typeCard_promo" onclick="setAnnouncementType('promo')" class="announcement-type-card flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 border-[#E3D5C9] bg-[#FCF7F0] hover:bg-[#FDF1EB] cursor-pointer text-center transition-all select-none">
                 <input type="radio" name="type" id="typePromo" value="promo" class="sr-only"/>
                 <span class="material-symbols-outlined text-rose-accent text-[22px]">local_offer</span>
                 <span class="text-[11px] font-bold text-espresso-deep">Promo</span>
               </label>
 
-              <label id="typeCard_libur" onclick="setAnnouncementType('libur')" class="announcement-type-card flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 border-border-delicate bg-white hover:bg-surface-cream cursor-pointer text-center transition-all select-none">
+              <label id="typeCard_libur" onclick="setAnnouncementType('libur')" class="announcement-type-card flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 border-[#E3D5C9] bg-[#FCF7F0] hover:bg-[#FDF1EB] cursor-pointer text-center transition-all select-none">
                 <input type="radio" name="type" id="typeLibur" value="libur" class="sr-only"/>
                 <span class="material-symbols-outlined text-primary text-[22px]">storefront</span>
                 <span class="text-[11px] font-bold text-espresso-deep">Toko Libur</span>
@@ -317,7 +317,7 @@
             </div>
 
             <!-- Sakelar ON / OFF -->
-            <div class="p-3.5 rounded-xl bg-white border border-border-delicate flex items-center justify-between">
+            <div class="p-3.5 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9] flex items-center justify-between">
               <div>
                 <span class="text-xs font-semibold text-espresso-deep block">Tampilkan di Landing Page? (ON)</span>
                 <span class="text-[10px] text-sand-neutral">Jika ON, pengunjung web akan langsung melihat notifikasi ini.</span>
@@ -356,7 +356,7 @@
 
     // Reset all to default unselected border & bg
     [cardInfo, cardPromo, cardLibur].forEach(card => {
-      card.className = 'announcement-type-card flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 border-border-delicate bg-white hover:bg-surface-cream cursor-pointer text-center transition-all select-none';
+      card.className = 'announcement-type-card flex flex-col items-center gap-1.5 p-3 rounded-2xl border-2 border-[#E3D5C9] bg-[#FCF7F0] hover:bg-[#FDF1EB] cursor-pointer text-center transition-all select-none';
     });
 
     if (type === 'libur') {

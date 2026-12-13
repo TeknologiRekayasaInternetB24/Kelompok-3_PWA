@@ -3,7 +3,7 @@
 @section('title', 'Katalog Produk Toko - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header & Actions -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -347,6 +347,7 @@
                 </button>
               </div>
               <textarea id="prodDescription" name="description" rows="3" placeholder="Jelaskan jenis bahan buket, warna cellophane, daya tahan, dan keunikan buket..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent leading-relaxed"></textarea>
+              <p id="aiDescFeedback" class="hidden text-[11px] font-semibold text-primary mt-1"></p>
               <p class="text-[10px] text-sand-neutral mt-0.5">Tips: Klik tombol AI di atas untuk membuat deskripsi estetik otomatis sekaligus menandai hari momen yang cocok.</p>
             </div>
           </div>
@@ -427,7 +428,7 @@
               <input type="file" name="image_file" id="prodImageFile" accept="image/*" onchange="previewProdImage(event)" class="w-full px-3 py-2 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep file:mr-2.5 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-blush-soft file:text-primary cursor-pointer"/>
               <p class="text-[10px] text-sand-neutral mt-1">Pilih foto buket langsung dari galeri HP atau PC (JPG, PNG, WEBP, maks 3MB).</p>
             </div>
-            <div class="w-20 h-20 rounded-xl bg-white border border-border-delicate flex items-center justify-center overflow-hidden shrink-0 shadow-xs relative">
+            <div class="w-20 h-20 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9] flex items-center justify-center overflow-hidden shrink-0 shadow-xs relative">
               <img id="prodImagePreview" src="" alt="Preview" class="hidden w-full h-full object-cover"/>
               <div id="prodImagePlaceholder" class="flex flex-col items-center justify-center text-sand-neutral text-center p-1">
                 <span class="material-symbols-outlined text-xl">add_photo_alternate</span>
@@ -713,11 +714,20 @@
     const priceInput = document.getElementById('prodPrice');
     const tagsInput = document.getElementById('prodTags');
 
+    const feedbackEl = document.getElementById('aiDescFeedback');
+    if (feedbackEl) {
+      feedbackEl.classList.add('hidden');
+      feedbackEl.textContent = '';
+    }
+
     const name = nameInput.value.trim();
     const categoryText = categorySelect.options[categorySelect.selectedIndex]?.text.trim() || 'Buket';
 
     if (!name) {
-      alert('Silakan ketik Nama Produk Buket terlebih dahulu agar AI dapat menyusun deskripsi estetik.');
+      if (feedbackEl) {
+        feedbackEl.textContent = 'Ketik Nama Produk Buket terlebih dahulu agar AI dapat menyusun deskripsi.';
+        feedbackEl.classList.remove('hidden');
+      }
       nameInput.focus();
       return;
     }
@@ -762,7 +772,10 @@
     }
 
     if (!aiDesc) {
-      alert('Gagal menghubungi Groq AI. Pastikan koneksi internet aktif atau coba sesaat lagi.');
+      if (feedbackEl) {
+        feedbackEl.textContent = 'Gagal menghubungi Groq AI. Pastikan koneksi internet aktif atau coba sesaat lagi.';
+        feedbackEl.classList.remove('hidden');
+      }
       btn.innerHTML = origHtml;
       btn.disabled = false;
       return;

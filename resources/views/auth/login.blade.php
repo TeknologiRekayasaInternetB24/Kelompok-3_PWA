@@ -116,22 +116,22 @@
       }
     }
     .animate-login-card {
-      animation: loginCardFloat 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: loginCardFloat 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
     .animate-login-stagger-1 {
-      animation: loginItemFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+      animation: loginItemFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
     }
     .animate-login-stagger-2 {
-      animation: loginItemFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+      animation: loginItemFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
     }
     .animate-login-stagger-3 {
-      animation: loginItemFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+      animation: loginItemFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
     }
     .animate-login-stagger-4 {
-      animation: loginItemFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+      animation: loginItemFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
     }
     .animate-login-stagger-5 {
-      animation: loginItemFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+      animation: loginItemFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
     }
   </style>
 
@@ -243,26 +243,28 @@
         <!-- Login Form -->
         <form class="w-full flex flex-col gap-3.5" method="POST" action="{{ route('login.post') }}">
           @csrf
-          <div class="animate-login-stagger-2 flex flex-col gap-1">
-            <label class="text-xs font-semibold text-espresso-deep flex items-center gap-1.5" for="username">
-              <span class="material-symbols-outlined text-sand-neutral text-base">person</span>
-              <span>Username / Email Pengelola</span>
-            </label>
-            <div class="relative">
-              <input class="w-full bg-surface-cream px-4 py-2.5 rounded-xl text-xs sm:text-sm text-espresso-deep placeholder:text-sand-neutral/60 focus:outline-none focus:ring-2 focus:ring-rose-accent focus:bg-surface-elevated transition-colors border border-border-delicate" id="username" name="username" value="{{ old('username') }}" placeholder="Masukkan username pengelola" required="" type="text" autocomplete="username"/>
+          <div class="rounded-2xl p-4 sm:p-5 border border-[#E7D9CE] space-y-3.5" style="background: linear-gradient(145deg, #FCF8F3 0%, #FAF1E7 58%, #FDF3EE 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 10px -4px rgba(74, 62, 57, 0.05);">
+            <div class="animate-login-stagger-2 flex flex-col gap-1">
+              <label class="text-xs font-semibold text-espresso-deep flex items-center gap-1.5" for="username">
+                <span class="material-symbols-outlined text-primary text-base">person</span>
+                <span>Username / Email Pengelola</span>
+              </label>
+              <div class="relative">
+                <input class="w-full bg-[#FCF7F0] hover:bg-[#FDF1EB] hover:border-[#DCA7A2] px-4 py-2.5 rounded-xl text-xs sm:text-sm text-espresso-deep placeholder:text-sand-neutral/60 focus:outline-none focus:ring-2 focus:ring-rose-accent/40 focus:border-primary focus:bg-[#FFFDFB] transition-all border border-[#E3D5C9]" id="username" name="username" value="{{ old('username') }}" placeholder="Masukkan username pengelola" required="" type="text" autocomplete="username"/>
+              </div>
             </div>
-          </div>
 
-          <div class="animate-login-stagger-3 flex flex-col gap-1">
-            <label class="text-xs font-semibold text-espresso-deep flex items-center gap-1.5" for="password">
-              <span class="material-symbols-outlined text-sand-neutral text-base">lock</span>
-              <span>Kata Sandi</span>
-            </label>
-            <div class="relative flex items-center">
-              <input class="w-full bg-surface-cream px-4 py-2.5 pr-11 rounded-xl text-xs sm:text-sm text-espresso-deep placeholder:text-sand-neutral/60 focus:outline-none focus:ring-2 focus:ring-rose-accent focus:bg-surface-elevated transition-colors border border-border-delicate" id="password" name="password" value="" placeholder="Masukkan kata sandi" required="" type="password" autocomplete="current-password"/>
-              <button class="absolute right-3 text-sand-neutral hover:text-espresso-deep focus:outline-none" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Sandi" type="button">
-                <span class="material-symbols-outlined text-lg" id="pwdIcon">visibility</span>
-              </button>
+            <div class="animate-login-stagger-3 flex flex-col gap-1">
+              <label class="text-xs font-semibold text-espresso-deep flex items-center gap-1.5" for="password">
+                <span class="material-symbols-outlined text-primary text-base">lock</span>
+                <span>Kata Sandi</span>
+              </label>
+              <div class="relative flex items-center">
+                <input class="w-full bg-[#FCF7F0] hover:bg-[#FDF1EB] hover:border-[#DCA7A2] px-4 py-2.5 pr-11 rounded-xl text-xs sm:text-sm text-espresso-deep placeholder:text-sand-neutral/60 focus:outline-none focus:ring-2 focus:ring-rose-accent/40 focus:border-primary focus:bg-[#FFFDFB] transition-all border border-[#E3D5C9]" id="password" name="password" value="" placeholder="Masukkan kata sandi" required="" type="password" autocomplete="current-password"/>
+                <button class="absolute right-3 text-sand-neutral hover:text-espresso-deep focus:outline-none cursor-pointer" onclick="togglePasswordVisibility()" title="Tampilkan / Sembunyikan Sandi" type="button">
+                  <span class="material-symbols-outlined text-lg" id="pwdIcon">visibility</span>
+                </button>
+              </div>
             </div>
           </div>
 

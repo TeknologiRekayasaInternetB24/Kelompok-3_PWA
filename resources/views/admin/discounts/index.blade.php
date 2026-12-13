@@ -3,7 +3,7 @@
 @section('title', 'Kelola Diskon & Flash Sale Produk - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -161,7 +161,7 @@
             <tr class="hover:bg-surface-cream/30 transition-colors {{ !$isOngoing ? 'opacity-60 bg-surface-cream/10' : '' }}">
               <td class="py-3.5 px-4">
                 <div class="font-bold text-espresso-deep text-sm">{{ $promo->title }}</div>
-                <span class="font-mono text-[11px] text-sand-neutral">{{ $promo->code }}</span>
+                <span class="text-[11px] text-sand-neutral">{{ $promo->code }}</span>
               </td>
 
               <td class="py-3.5 px-4">
@@ -305,7 +305,7 @@
               <div>
                 <label class="block text-xs font-semibold text-espresso-deep mb-1">Pilih Kategori Produk (Opsional)</label>
                 <select name="category_id" id="promoCategoryId" onchange="filterProductsByCategory()" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent">
-                  <option value="">-- Semua Kategori Produk --</option>
+                  <option value="">-- Semua Kategori --</option>
                   @foreach($categories as $cat)
                     <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                   @endforeach
@@ -315,7 +315,7 @@
               <div>
                 <label class="block text-xs font-semibold text-espresso-deep mb-1">Pilih Produk Spesifik (Opsional)</label>
                 <select name="product_id" id="promoProductId" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent">
-                  <option value="">-- Semua Produk Terkait --</option>
+                  <option value="">-- Semua Produk --</option>
                   @foreach($products as $prod)
                     <option value="{{ $prod->id }}" data-category="{{ $prod->category_id }}">{{ $prod->name }} (Rp {{ number_format($prod->price, 0, ',', '.') }})</option>
                   @endforeach
@@ -346,7 +346,7 @@
                 <label id="amountLabel" class="block text-xs font-semibold text-espresso-deep mb-1">Besaran Diskon (%) *</label>
                 <div class="relative">
                   <span id="amountPrefix" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-sand-neutral">Rp</span>
-                  <input type="number" name="amount" id="promoAmountInput" required min="0" placeholder="Contoh: 15 (artinya diskon 15%)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs font-bold text-primary focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
+                  <input type="number" name="amount" id="promoAmountInput" required min="0" placeholder="Contoh: 15" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs font-bold text-primary focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
                 </div>
                 <p id="amountHelp" class="text-[10px] text-sand-neutral mt-0.5">Masukkan angka persen (contoh: 15 untuk diskon 15%).</p>
               </div>

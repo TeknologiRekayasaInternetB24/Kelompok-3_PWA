@@ -56,7 +56,7 @@
             Sentuhan Kehangatan di Setiap Rangkaian Buket & Hadiah Impian
           </h1>
 
-          <p class="hero-entrance-desc text-xs sm:text-sm text-sand-neutral max-w-xl mb-6 leading-relaxed">
+          <p class="hero-entrance-desc text-xs sm:text-sm text-sand-neutral max-w-xl mb-6 leading-relaxed text-justify">
             Toko buket di Wedarijaksa, Pati. Mengabadikan momen berharga lewat buket satin mewah awet selamanya, bunga artificial pastel, buket snack manis, buket uang rapi, hingga buket kupu-kupu bercahaya LED.
           </p>
 
@@ -147,7 +147,7 @@
                 @endif
               </div>
               <h3 class="font-serif text-sm font-bold text-espresso-deep">5 Kategori Buket Pilihan Eksklusif</h3>
-              <p class="text-[11px] text-sand-neutral mt-0.5 mb-2 leading-relaxed">
+              <p class="text-[11px] text-sand-neutral mt-0.5 mb-2 leading-relaxed text-justify">
                 Pengerjaan rapi dengan pita satin berkualitas impor dan free cetak kartu ucapan personal.
               </p>
               <div class="mb-3 px-2.5 py-1.5 rounded-xl bg-blush-soft/90 border border-primary/25 flex items-center gap-1.5 text-[10px] text-espresso-deep">
@@ -247,7 +247,7 @@
                   <span class="text-[11px] text-sand-neutral line-through">{{ $fsProduct->formatted_strike_price }}</span>
                 </div>
 
-                <p class="text-[11px] text-sand-neutral line-clamp-2 mb-3 leading-relaxed">
+                <p class="text-[11px] text-sand-neutral line-clamp-2 mb-3 leading-relaxed text-justify">
                   {{ $fsProduct->description }}
                 </p>
               </div>
@@ -294,7 +294,7 @@
         @endif
         <div class="relative w-full sm:w-60">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sand-neutral text-[16px] shrink-0">search</span>
-          <input type="text" name="cari" value="{{ $search }}" placeholder="Cari nama buket..." class="w-full pl-9 pr-3 py-1.5 rounded-full bg-surface-elevated border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent shadow-xs"/>
+          <input type="text" name="cari" value="{{ $search }}" placeholder="Cari nama buket..." class="w-full pl-9 pr-3 py-1.5 rounded-full bg-[#FCF7F0] border border-[#E3D5C9] text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent shadow-xs"/>
         </div>
         <button type="submit" class="w-full sm:w-auto px-4 py-1.5 rounded-full bg-primary text-white text-xs font-semibold hover:bg-on-primary-container transition-colors shadow-xs">
           Cari
@@ -318,7 +318,7 @@
             <span>Perlu Buket Mendesak / Hari Ini Siap?</span>
             <span class="px-2 py-0.5 rounded-full bg-secondary-container text-secondary text-[10px] font-bold">Fast Response</span>
           </h4>
-          <p class="text-[11px] text-sand-neutral mt-0.5">
+          <p class="text-[11px] text-sand-neutral mt-0.5 text-justify">
             Bisa pesan mendesak asalkan ketersediaan stok bahan & bunga masih ada (bisa ditanyakan dulu ke admin via WhatsApp).
           </p>
         </div>
@@ -485,7 +485,7 @@
                 @endif
               </div>
 
-              <p class="text-[11px] text-sand-neutral line-clamp-2 mb-3 leading-relaxed">
+              <p class="text-[11px] text-sand-neutral line-clamp-2 mb-3 leading-relaxed text-justify">
                 {{ $product->description }}
               </p>
             </div>
@@ -531,7 +531,7 @@
               <span class="px-2 py-0.5 rounded-full bg-surface-cream text-[10px] font-bold text-sand-neutral">Langkah 01</span>
             </div>
             <h3 class="font-serif text-sm font-bold text-espresso-deep mb-1">1. Pilih Model & Budget</h3>
-            <p class="text-xs text-sand-neutral leading-relaxed">
+            <p class="text-xs text-sand-neutral leading-relaxed text-justify">
               Jelajahi etalase atau gunakan Rekomendasi AI Budget untuk menemukan ukuran dan jenis buket yang tepat.
             </p>
           </div>
@@ -551,7 +551,7 @@
               <span class="px-2 py-0.5 rounded-full bg-surface-cream text-[10px] font-bold text-sand-neutral">Langkah 02</span>
             </div>
             <h3 class="font-serif text-sm font-bold text-espresso-deep mb-1">2. Chat WhatsApp Toko</h3>
-            <p class="text-xs text-sand-neutral leading-relaxed">
+            <p class="text-xs text-sand-neutral leading-relaxed text-justify">
               Klik tombol WhatsApp. Sampaikan tanggal serah terima, warna pita favorit, dan pesan untuk kartu ucapan.
             </p>
           </div>
@@ -571,7 +571,7 @@
               <span class="px-2 py-0.5 rounded-full bg-surface-cream text-[10px] font-bold text-sand-neutral">Langkah 03</span>
             </div>
             <h3 class="font-serif text-sm font-bold text-espresso-deep mb-1">3. Konfirmasi DP / Bayar</h3>
-            <p class="text-xs text-sand-neutral leading-relaxed">
+            <p class="text-xs text-sand-neutral leading-relaxed text-justify">
               Kunci slot jadwal pengerjaan dengan DP 50% atau lunas via QRIS semua e-wallet atau transfer Bank.
             </p>
           </div>
@@ -591,7 +591,7 @@
               <span class="px-2 py-0.5 rounded-full bg-surface-cream text-[10px] font-bold text-sand-neutral">Langkah 04</span>
             </div>
             <h3 class="font-serif text-sm font-bold text-espresso-deep mb-1">4. Siap Ambil di Toko</h3>
-            <p class="text-xs text-sand-neutral leading-relaxed">
+            <p class="text-xs text-sand-neutral leading-relaxed text-justify">
               Buket cantik siap diambil langsung di toko kami di Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati.
             </p>
           </div>
@@ -610,7 +610,7 @@
           </div>
           <div>
             <h4 class="font-bold text-xs text-espresso-deep">100% Kerapian Artisanal</h4>
-            <p class="text-[11px] text-sand-neutral mt-0.5">Lipatan pita presisi, tidak kendor, dan kokoh saat dipegang.</p>
+            <p class="text-[11px] text-sand-neutral mt-0.5 text-justify">Lipatan pita presisi, tidak kendor, dan kokoh saat dipegang.</p>
           </div>
         </div>
 
@@ -620,7 +620,7 @@
           </div>
           <div>
             <h4 class="font-bold text-xs text-espresso-deep">Gratis Kartu Ucapan Spesial</h4>
-            <p class="text-[11px] text-sand-neutral mt-0.5">Kustom kata-kata mutiara estetik sesuai momen bahagia Anda.</p>
+            <p class="text-[11px] text-sand-neutral mt-0.5 text-justify">Bebas tulis kata-kata mutiara estetik sesuai momen bahagia Anda.</p>
           </div>
         </div>
 
@@ -630,7 +630,7 @@
           </div>
           <div>
             <h4 class="font-bold text-xs text-espresso-deep">Tepat Waktu & Kebutuhan Mendesak</h4>
-            <p class="text-[11px] text-sand-neutral mt-0.5">Tersedia buket ready stok untuk wisuda atau acara mendesak.</p>
+            <p class="text-[11px] text-sand-neutral mt-0.5 text-justify">Tersedia buket ready stok untuk wisuda atau acara mendesak.</p>
           </div>
         </div>
       </div>
@@ -648,7 +648,7 @@
         <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso-deep leading-tight">
           Bingung Memilih Hadiah? Sesuaikan dengan Budget Anda!
         </h2>
-        <p class="text-xs text-sand-neutral mt-1.5 leading-relaxed">
+        <p class="text-xs text-sand-neutral mt-1.5 leading-relaxed text-justify">
           Geser nominal budget mulai Rp 35.000 hingga Rp 350.000, pilih momen (Wisuda, Ulang Tahun, Valentine, Pernikahan, Sempro), dan sistem cerdas akan merekomendasikan buket yang pas.
         </p>
       </div>
@@ -671,88 +671,90 @@
         <p class="text-xs text-sand-neutral mt-0.5">Kualitas material premium dan ketulusan seni merangkai untuk setiap momen spesial Anda.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe">
-          <div class="w-9 h-9 rounded-xl bg-blush-soft text-primary flex items-center justify-center mb-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe h-full flex flex-col">
+          <div class="w-9 h-9 rounded-xl bg-blush-soft text-primary flex items-center justify-center mb-2.5 shrink-0">
             <span class="material-symbols-outlined text-[18px]">temp_preferences_custom</span>
           </div>
           <h4 class="font-serif font-bold text-xs text-espresso-deep mb-1">Pita Satin Premium</h4>
-          <p class="text-[11px] text-sand-neutral leading-relaxed">
+          <p class="text-[11px] text-sand-neutral leading-relaxed text-justify">
             Pita satin tebal berkilau mewah, awet selamanya tanpa layu sebagai kenang-kenangan wisuda atau anniversary.
           </p>
         </div>
 
-        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe">
-          <div class="w-9 h-9 rounded-xl bg-secondary-container text-secondary flex items-center justify-center mb-2.5">
+        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe h-full flex flex-col">
+          <div class="w-9 h-9 rounded-xl bg-secondary-container text-secondary flex items-center justify-center mb-2.5 shrink-0">
             <span class="material-symbols-outlined text-[18px]">layers</span>
           </div>
           <h4 class="font-serif font-bold text-xs text-espresso-deep mb-1">Cellophane Wrap Korea</h4>
-          <p class="text-[11px] text-sand-neutral leading-relaxed">
+          <p class="text-[11px] text-sand-neutral leading-relaxed text-justify">
             Kertas pembungkus matte tahan air dengan gradasi warna pastel estetik yang tidak mudah kusut.
           </p>
         </div>
 
-        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe">
-          <div class="w-9 h-9 rounded-xl bg-surface-cream text-rose-accent flex items-center justify-center mb-2.5">
+        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe h-full flex flex-col">
+          <div class="w-9 h-9 rounded-xl bg-surface-cream text-rose-accent flex items-center justify-center mb-2.5 shrink-0">
             <span class="material-symbols-outlined text-[18px]">volunteer_activism</span>
           </div>
           <h4 class="font-serif font-bold text-xs text-espresso-deep mb-1">Bebas Custom Personal</h4>
-          <p class="text-[11px] text-sand-neutral leading-relaxed">
+          <p class="text-[11px] text-sand-neutral leading-relaxed text-justify">
             Bisa request kombinasi warna wrap, isi snack, nominal buket uang tarik, hingga tambahan lampu LED kupu-kupu.
           </p>
         </div>
 
-        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe">
-          <div class="w-9 h-9 rounded-xl bg-sage-soft text-secondary flex items-center justify-center mb-2.5">
+        <div class="scroll-reveal bg-surface-elevated p-4 rounded-2xl border border-border-delicate shadow-xs card-hover-luxe h-full flex flex-col">
+          <div class="w-9 h-9 rounded-xl bg-sage-soft text-secondary flex items-center justify-center mb-2.5 shrink-0">
             <span class="material-symbols-outlined text-[18px]">storefront</span>
           </div>
           <h4 class="font-serif font-bold text-xs text-espresso-deep mb-1">Toko Buket di Pati</h4>
-          <p class="text-[11px] text-sand-neutral leading-relaxed">
+          <p class="text-[11px] text-sand-neutral leading-relaxed text-justify">
             Lokasi toko di Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati. Pengambilan buket langsung di toko kami.
           </p>
         </div>
       </div>
     </div>
 
-    <!-- Toko Location & FAQ Grid (2 Columns) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Toko Location & FAQ Grid (2 Columns - Equal Height Flush) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
       <!-- Left: Toko Card (5 cols) -->
-      <div class="scroll-reveal lg:col-span-5 bg-surface-elevated rounded-3xl border border-border-delicate p-5 shadow-xs space-y-3 card-hover-luxe">
-        <div class="relative h-48 sm:h-52 rounded-2xl overflow-hidden border border-border-delicate bg-surface-cream mb-2">
-          <img src="{{ asset('images/toko-koleksi-buket-pati-crisp-hd.jpg?v=4') }}" alt="Toko AYE Bouquet Pati" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='{{ asset('images/logo.jpg') }}';"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/70 via-transparent to-transparent"></div>
-          <div class="absolute bottom-3 left-3 text-white">
-            <p class="font-serif text-sm font-bold">Toko AYE Bouquet Pati</p>
-            <p class="text-[10px] text-white/80">Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati</p>
+      <div class="scroll-reveal lg:col-span-5 bg-surface-elevated rounded-3xl border border-border-delicate p-5 shadow-xs card-hover-luxe h-full flex flex-col justify-between gap-3">
+        <div class="space-y-3">
+          <div class="relative h-48 sm:h-52 rounded-2xl overflow-hidden border border-border-delicate bg-surface-cream mb-2">
+            <img src="{{ asset('images/toko-koleksi-buket-pati-crisp-hd.jpg?v=4') }}" alt="Toko AYE Bouquet Pati" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='{{ asset('images/logo.jpg') }}';"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso-deep/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-3 left-3 text-white">
+              <p class="font-serif text-sm font-bold">Toko AYE Bouquet Pati</p>
+              <p class="text-[10px] text-white/80">Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati</p>
+            </div>
           </div>
-        </div>
 
-        <div class="space-y-2 text-xs">
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-cream/60">
-            <span class="text-sand-neutral flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
-              <span>Jam Operasional:</span>
-            </span>
-            <span class="font-bold text-espresso-deep">{{ isset($isStoreHoliday) && $isStoreHoliday ? 'Sedang Libur (Normal: 08:00 - 20:00 WIB)' : '08:00 - 20:00 WIB' }}</span>
-          </div>
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-cream/60">
-            <span class="text-sand-neutral flex items-center gap-1.5">
-              <span class="material-symbols-outlined text-[16px] text-secondary">storefront</span>
-              <span>Layanan Penyerahan:</span>
-            </span>
-            <span class="font-bold text-espresso-deep">Pick-Up Langsung di Toko</span>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-cream/60">
+              <span class="text-sand-neutral flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+                <span>Jam Operasional:</span>
+              </span>
+              <span class="font-bold text-espresso-deep">{{ isset($isStoreHoliday) && $isStoreHoliday ? 'Sedang Libur (Normal: 08:00 - 20:00 WIB)' : '08:00 - 20:00 WIB' }}</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-surface-cream/60">
+              <span class="text-sand-neutral flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-secondary">storefront</span>
+                <span>Layanan Penyerahan:</span>
+              </span>
+              <span class="font-bold text-espresso-deep">Pick-Up Langsung di Toko</span>
+            </div>
           </div>
         </div>
 
         <div class="pt-2 flex items-center gap-2">
-          <a href="https://wa.me/628988049690?text=Halo%20Admin%20AYE%20Bouquet%20Pati%2C%20saya%20ingin%20tanya%20alamat%20dan%20cara%20ambil%20buket%20di%20toko" target="_blank" class="flex-1 py-2 rounded-full bg-whatsapp-green text-white text-xs font-bold text-center hover:bg-whatsapp-dark transition-all flex items-center justify-center gap-1 shadow-xs">
+          <a href="https://wa.me/628988049690?text=Halo%20Admin%20AYE%20Bouquet%20Pati%2C%20saya%20ingin%20tanya%20alamat%20dan%20cara%20ambil%20buket%20di%20toko" target="_blank" class="flex-1 py-2.5 rounded-full bg-whatsapp-green text-white text-xs font-bold text-center hover:bg-whatsapp-dark transition-all flex items-center justify-center gap-1 shadow-xs">
             <span>Petunjuk Arah / Chat</span>
           </a>
         </div>
       </div>
 
       <!-- Right: Compact & Elegant FAQ Accordion (7 cols) -->
-      <div class="scroll-reveal lg:col-span-7 bg-surface-elevated rounded-3xl border border-border-delicate p-5 sm:p-6 shadow-xs space-y-3.5 card-hover-luxe">
+      <div class="scroll-reveal lg:col-span-7 bg-surface-elevated rounded-3xl border border-border-delicate p-5 sm:p-6 shadow-xs space-y-3.5 card-hover-luxe h-full flex flex-col justify-between">
         <div class="flex items-center gap-2.5 pb-2.5 border-b border-border-delicate">
           <div class="w-8 h-8 rounded-xl bg-blush-soft text-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-[18px]">help</span>
@@ -770,7 +772,7 @@
               <span>Berapa lama estimasi pengerjaan buket custom?</span>
               <span class="material-symbols-outlined text-[18px] text-sand-neutral group-open:rotate-180 transition-transform">expand_more</span>
             </summary>
-            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs">
+            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs text-justify">
               Untuk buket custom pengerjaan rata-rata 1 hari kerja (H-1). Kami juga selalu menyediakan stok buket siap bawa (*Ready Stok*) di toko kami jika Anda memerlukan buket mendesak pada hari yang sama.
             </p>
           </details>
@@ -784,7 +786,7 @@
               </span>
               <span class="material-symbols-outlined text-[18px] text-sand-neutral group-open:rotate-180 transition-transform">expand_more</span>
             </summary>
-            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs">
+            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs text-justify">
               <strong class="text-espresso-deep font-semibold">Ya, 100% Gratis Tanpa Biaya Tambahan!</strong> Setiap pemesanan buket di AYE Bouquet & Gift sudah langsung dilengkapi fasilitas cetak kartu ucapan custom (isi ucapan bebas request) serta bebas memilih kombinasi warna pita satin favorit Anda.
             </p>
           </details>
@@ -795,7 +797,7 @@
               <span>Bagaimana dengan uang untuk Buket Uang (Money Bouquet)?</span>
               <span class="material-symbols-outlined text-[18px] text-sand-neutral group-open:rotate-180 transition-transform">expand_more</span>
             </summary>
-            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs">
+            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs text-justify">
               Uang kertas dilapisi plastik pelindung khusus satu per satu tanpa dilem atau distaples, sehingga uang tidak rusak dan tetap utuh. Nominal uang bisa ditransfer bersamaan dengan DP pengerjaan.
             </p>
           </details>
@@ -806,7 +808,7 @@
               <span>Bagaimana cara pengambilan buket?</span>
               <span class="material-symbols-outlined text-[18px] text-sand-neutral group-open:rotate-180 transition-transform">expand_more</span>
             </summary>
-            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs">
+            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs text-justify">
               Seluruh pesanan buket diambil langsung di toko kami di Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati, sehingga Anda dapat langsung mengecek dan menerima buket dengan aman dan rapi.
             </p>
           </details>
@@ -817,7 +819,7 @@
               <span>Bagaimana sistem pembayaran dan DP pemesanan?</span>
               <span class="material-symbols-outlined text-[18px] text-sand-neutral group-open:rotate-180 transition-transform">expand_more</span>
             </summary>
-            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs">
+            <p class="text-sand-neutral mt-2 leading-relaxed text-[11px] sm:text-xs text-justify">
               Pemesanan buket custom memerlukan DP minimal 50% sebagai tanda jadi pengerjaan, dan pelunasan dapat dilakukan melalui transfer bank, QRIS, maupun tunai saat buket diambil di toko.
             </p>
           </details>
@@ -829,15 +831,15 @@
 </div>
 
 <!-- PRODUCT DETAIL MODAL -->
-<div id="productDetailModal" class="fixed inset-0 z-50 bg-espresso-deep/60 backdrop-blur-md hidden items-center justify-center p-4">
-  <div class="bg-surface-elevated rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-border-delicate shadow-2xl relative max-h-[90vh] overflow-y-auto">
-    <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-cream text-sand-neutral hover:text-espresso-deep flex items-center justify-center">
-      <span class="material-symbols-outlined text-[18px]">close</span>
+<div id="productDetailModal" onclick="if (event.target === this) closeDetailModal()" class="fixed inset-0 z-[80] bg-espresso-deep/60 backdrop-blur-md hidden items-center justify-center p-4">
+  <div class="bg-surface-elevated rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-border-delicate shadow-2xl relative max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-surface-cream text-sand-neutral hover:text-espresso-deep hover:bg-blush-soft flex items-center justify-center cursor-pointer shadow-xs transition-colors" aria-label="Tutup modal detail">
+      <span class="material-symbols-outlined text-[18px] pointer-events-none">close</span>
     </button>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="h-56 sm:h-64 rounded-2xl overflow-hidden bg-surface-cream">
-        <img id="modalImg" src="" alt="" class="w-full h-full object-cover"/>
+        <img id="modalImg" src="{{ asset('images/logo.jpg') }}" alt="Detail Buket" class="w-full h-full object-cover"/>
       </div>
       <div class="flex flex-col justify-between">
         <div>
@@ -928,5 +930,11 @@
     document.getElementById('productDetailModal').classList.add('hidden');
     document.getElementById('productDetailModal').classList.remove('flex');
   }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeDetailModal();
+    }
+  });
 </script>
 @endsection

@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Buket Uang (Money Bouquet)',
+                'name' => 'Buket Uang',
                 'slug' => 'buket-uang',
                 'description' => 'Buket uang tarik atau model kipas mewah rapi berbingkai cellophane.',
                 'icon' => 'payments',

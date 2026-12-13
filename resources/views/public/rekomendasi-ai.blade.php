@@ -51,9 +51,11 @@
       </div>
 
       <!-- Interactive Filter Card -->
-      <form id="aiFilterForm" method="GET" action="{{ route('rekomendasi.ai') }}" class="scroll-reveal bg-surface-elevated rounded-3xl p-5 sm:p-7 border border-border-delicate shadow-lg flex flex-col gap-5">
+      <form id="aiFilterForm" method="GET" action="{{ route('rekomendasi.ai') }}" class="scroll-reveal bg-surface-elevated rounded-3xl overflow-hidden border border-border-delicate shadow-lg flex flex-col">
+        <div class="h-[2.5px] w-full shimmer-gold-beam"></div>
+        <div class="p-5 sm:p-7 flex flex-col gap-4">
         <!-- 1. Budget Range Slider & Input Ketik Manual (Dinamis Database) -->
-        <div class="flex flex-col gap-3">
+        <div class="atelier-section bg-surface-cream/50 rounded-2xl p-4 sm:p-5 border border-border-delicate flex flex-col gap-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div>
               <label class="text-xs font-bold text-espresso-deep uppercase tracking-wider flex items-center gap-1.5" for="budgetInputDisplay">
@@ -65,14 +67,14 @@
 
             <!-- Editable Input Box with Currency Prefix -->
             <div class="relative flex items-center self-stretch sm:self-auto w-full sm:w-auto">
-              <span class="absolute left-3.5 text-xs font-bold text-primary select-none">Rp</span>
-              <input type="text" id="budgetInputDisplay" value="{{ number_format($budget, 0, ',', '.') }}" oninput="handleManualBudgetInput(this)" class="pl-9 pr-3.5 py-1.5 w-full sm:w-48 rounded-full bg-blush-soft border border-rose-accent/40 text-primary font-bold text-sm shadow-2xs focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-right cursor-text" placeholder="Ketik budget..."/>
+              <span class="absolute left-3.5 text-xs font-bold text-primary select-none z-10">Rp</span>
+              <input type="text" id="budgetInputDisplay" value="{{ number_format($budget, 0, ',', '.') }}" oninput="handleManualBudgetInput(this)" class="pl-9 pr-3.5 py-2 w-full sm:w-48 rounded-full bg-[#FCF7F0] border border-[#E3D5C9] text-primary font-bold text-sm shadow-2xs focus:outline-none transition-all text-right cursor-text" placeholder="Ketik budget..."/>
               <input type="hidden" name="budget" id="budgetHiddenInput" value="{{ $budget }}"/>
             </div>
           </div>
 
           <!-- Dynamic Slider: min & max automatically follow actual database prices -->
-          <input type="range" min="{{ $minPrice ?? 35000 }}" max="{{ $maxPrice ?? 500000 }}" step="5000" id="budgetRange" value="{{ $budget }}" oninput="updateFromSlider(this.value)" class="w-full accent-primary h-2 bg-surface-cream rounded-lg cursor-pointer"/>
+          <input type="range" min="{{ $minPrice ?? 35000 }}" max="{{ $maxPrice ?? 500000 }}" step="5000" id="budgetRange" value="{{ $budget }}" oninput="updateFromSlider(this.value)" class="w-full accent-primary h-2 bg-blush-soft/70 rounded-lg cursor-pointer"/>
 
           <div class="flex justify-between text-[11px] text-sand-neutral font-medium">
             <span>Rp {{ number_format($minPrice ?? 35000, 0, ',', '.') }} (Hemat)</span>
@@ -84,10 +86,10 @@
           <div class="pt-1">
             <span class="text-[11px] text-sand-neutral font-semibold block sm:inline mr-1 mb-1 sm:mb-0">Pilihan Cepat:</span>
             <div class="grid grid-cols-2 sm:inline-flex sm:items-center gap-1.5">
-              <button type="button" onclick="setPresetBudget({{ $minPrice ?? 65000 }})" class="px-2.5 py-1.5 rounded-lg bg-surface-cream border border-border-delicate hover:bg-blush-soft text-[11px] font-semibold text-espresso-deep transition-all text-center">Hemat (&le; Rp {{ number_format($minPrice ?? 65000, 0, ',', '.') }})</button>
-              <button type="button" onclick="setPresetBudget(150000)" class="px-2.5 py-1.5 rounded-lg bg-surface-cream border border-border-delicate hover:bg-blush-soft text-[11px] font-semibold text-espresso-deep transition-all text-center">Rp 150.000</button>
-              <button type="button" onclick="setPresetBudget(250000)" class="px-2.5 py-1.5 rounded-lg bg-surface-cream border border-border-delicate hover:bg-blush-soft text-[11px] font-semibold text-espresso-deep transition-all text-center">Rp 250.000</button>
-              <button type="button" onclick="setPresetBudget({{ $maxPrice ?? 450000 }})" class="px-2.5 py-1.5 rounded-lg bg-surface-cream border border-border-delicate hover:bg-blush-soft text-[11px] font-semibold text-espresso-deep transition-all text-center">Sultan (&le; Rp {{ number_format($maxPrice ?? 450000, 0, ',', '.') }})</button>
+              <button type="button" onclick="setPresetBudget({{ $minPrice ?? 65000 }})" class="px-2.5 py-1.5 rounded-lg bg-[#FCF7F0] border border-[#E3D5C9] hover:bg-[#FDF1EB] hover:border-primary/40 text-[11px] font-semibold text-espresso-deep transition-all text-center cursor-pointer">Hemat (&le; Rp {{ number_format($minPrice ?? 65000, 0, ',', '.') }})</button>
+              <button type="button" onclick="setPresetBudget(150000)" class="px-2.5 py-1.5 rounded-lg bg-[#FCF7F0] border border-[#E3D5C9] hover:bg-[#FDF1EB] hover:border-primary/40 text-[11px] font-semibold text-espresso-deep transition-all text-center cursor-pointer">Rp 150.000</button>
+              <button type="button" onclick="setPresetBudget(250000)" class="px-2.5 py-1.5 rounded-lg bg-[#FCF7F0] border border-[#E3D5C9] hover:bg-[#FDF1EB] hover:border-primary/40 text-[11px] font-semibold text-espresso-deep transition-all text-center cursor-pointer">Rp 250.000</button>
+              <button type="button" onclick="setPresetBudget({{ $maxPrice ?? 450000 }})" class="px-2.5 py-1.5 rounded-lg bg-[#FCF7F0] border border-[#E3D5C9] hover:bg-[#FDF1EB] hover:border-primary/40 text-[11px] font-semibold text-espresso-deep transition-all text-center cursor-pointer">Sultan (&le; Rp {{ number_format($maxPrice ?? 450000, 0, ',', '.') }})</button>
             </div>
           </div>
         </div>
@@ -102,7 +104,7 @@
           }
           $isAllCatSelected = in_array('semua', $selectedCatsList);
         @endphp
-        <div class="flex flex-col gap-2">
+        <div class="atelier-section bg-surface-cream/50 rounded-2xl p-4 sm:p-5 border border-border-delicate flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-espresso-deep uppercase tracking-wider flex items-center gap-1.5">
               <span class="material-symbols-outlined text-primary text-[17px] shrink-0">category</span>
@@ -112,7 +114,7 @@
           </div>
           <input type="hidden" name="kategori" id="categoryInput" value="{{ implode(',', $selectedCatsList) }}">
           <div class="flex flex-wrap gap-2" id="categoryChipsContainer">
-            <button type="button" onclick="toggleCategory('semua')" class="category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all {{ $isAllCatSelected ? 'bg-primary text-white border-primary shadow-xs' : 'bg-surface-cream text-espresso-deep border-border-delicate hover:bg-blush-soft' }}" data-key="semua">
+            <button type="button" onclick="toggleCategory('semua')" class="category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer {{ $isAllCatSelected ? 'bg-primary text-white border-primary shadow-xs' : 'bg-[#FCF7F0] text-espresso-deep border-[#E3D5C9] hover:bg-[#FDF1EB]' }}" data-key="semua">
               Semua Kategori
             </button>
             @if(isset($categories))
@@ -120,7 +122,7 @@
                 @php
                   $isCatSelected = in_array($c->slug, $selectedCatsList) || in_array((string)$c->id, $selectedCatsList);
                 @endphp
-                <button type="button" onclick="toggleCategory('{{ $c->slug }}')" class="category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all {{ $isCatSelected ? 'bg-primary text-white border-primary shadow-xs' : 'bg-surface-cream text-espresso-deep border-border-delicate hover:bg-blush-soft' }}" data-key="{{ $c->slug }}">
+                <button type="button" onclick="toggleCategory('{{ $c->slug }}')" class="category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer {{ $isCatSelected ? 'bg-primary text-white border-primary shadow-xs' : 'bg-[#FCF7F0] text-espresso-deep border-[#E3D5C9] hover:bg-[#FDF1EB]' }}" data-key="{{ $c->slug }}">
                   {{ $c->name }}
                 </button>
               @endforeach
@@ -129,7 +131,7 @@
         </div>
 
         <!-- 3. Hari / Momen Spesial (Hanya Hari Tertentu) -->
-        <div class="flex flex-col gap-2">
+        <div class="atelier-section bg-surface-cream/50 rounded-2xl p-4 sm:p-5 border border-border-delicate flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <label class="text-xs font-bold text-espresso-deep uppercase tracking-wider flex items-center gap-1.5">
               <span class="material-symbols-outlined text-secondary text-[17px] shrink-0">event</span>
@@ -154,7 +156,7 @@
               @php
                 $isSelected = in_array($key, (array)$selectedMoments) || ($key === 'semua' && in_array('semua', (array)$selectedMoments));
               @endphp
-              <button type="button" onclick="toggleMoment('{{ $key }}')" class="moment-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 {{ $isSelected ? 'bg-primary text-white border-primary shadow-xs' : 'bg-surface-cream text-espresso-deep border-border-delicate hover:bg-blush-soft' }}" data-key="{{ $key }}">
+              <button type="button" onclick="toggleMoment('{{ $key }}')" class="moment-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer {{ $isSelected ? 'bg-primary text-white border-primary shadow-xs' : 'bg-[#FCF7F0] text-espresso-deep border-[#E3D5C9] hover:bg-[#FDF1EB]' }}" data-key="{{ $key }}">
                 <span>{{ $label }}</span>
               </button>
             @endforeach
@@ -165,12 +167,13 @@
         <div class="pt-3 border-t border-border-delicate flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-sand-neutral text-xs">
             <span class="material-symbols-outlined text-sage-deep text-[18px] shrink-0">verified</span>
-            <span>Algoritma cerdas menyesuaikan stok buket & harga resmi di Pati</span>
+            <span>Algoritma cerdas menyesuaikan stok buket &amp; harga resmi di Pati</span>
           </div>
           <button type="submit" name="terapkan" value="1" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 sm:py-2.5 rounded-full bg-primary text-white font-bold text-xs hover:bg-rose-accent active:bg-rose-accent shadow-md shadow-primary/20 transition-all hover:scale-102 cursor-pointer">
             <span class="material-symbols-outlined text-[16px] shrink-0">auto_awesome</span>
             <span>Terapkan Rekomendasi AI</span>
           </button>
+        </div>
         </div>
       </form>
     </div>
@@ -189,7 +192,7 @@
             <p class="text-xs sm:text-sm font-bold text-espresso-deep">
               Menampilkan {{ $recommendations->count() }} buket pilihan untuk budget s/d Rp {{ number_format($budget, 0, ',', '.') }}
               @if($moment && $moment !== 'semua')
-                • Momen {{ ucwords(str_replace('_', ' ', $moment)) }}
+                • Momen {{ ucwords(str_replace(['_', ','], [' ', ', '], $moment)) }}
               @endif
             </p>
           </div>
@@ -231,11 +234,11 @@
             <span class="text-[11px] font-bold text-rose-accent uppercase tracking-widest mb-1">Smart AI Gift Assistant</span>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-espresso-deep mb-2">Konsultasi Custom Sesuai Budget Anda</h3>
             <p class="text-xs sm:text-sm text-sand-neutral max-w-lg mb-6 leading-relaxed">
-              Toko AYE Bouquet & Gift Pati siap merangkai buket custom istimewa sesuai budget Rp {{ number_format($budget, 0, ',', '.') }} untuk momen {{ ucwords(str_replace('_', ' ', $moment)) }}. Sampaikan preferensi warna bunga, pita, dan kartu ucapan Anda langsung ke florist kami!
+              Toko AYE Bouquet & Gift Pati siap merangkai buket custom istimewa sesuai budget Rp {{ number_format($budget, 0, ',', '.') }} untuk momen {{ ucwords(str_replace(['_', ','], [' ', ', '], $moment)) }}. Sampaikan preferensi warna bunga, pita, dan kartu ucapan Anda langsung ke florist kami!
             </p>
 
             @php
-              $waCustom = "Halo Admin AYE Bouquet Pati, saya ingin memesan buket custom dengan budget sekitar Rp " . number_format($budget, 0, ',', '.') . " untuk momen " . ucwords(str_replace('_', ' ', $moment)) . ". Apakah bisa dibuatkan?";
+              $waCustom = "Halo Admin AYE Bouquet Pati, saya ingin memesan buket custom dengan budget sekitar Rp " . number_format($budget, 0, ',', '.') . " untuk momen " . ucwords(str_replace(['_', ','], [' ', ', '], $moment)) . ". Apakah bisa dibuatkan?";
             @endphp
             <div class="flex flex-col sm:flex-row items-center gap-3">
               <a href="https://wa.me/628988049690?text={{ urlencode($waCustom) }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-full bg-whatsapp-green text-white text-xs font-bold hover:bg-whatsapp-dark transition-all shadow-xs flex items-center gap-2">
@@ -413,15 +416,15 @@
 </div>
 
 <!-- PRODUCT DETAIL MODAL (Matching Etalase) -->
-<div id="productDetailModal" class="fixed inset-0 z-50 bg-espresso-deep/60 backdrop-blur-md hidden items-center justify-center p-4">
-  <div class="bg-surface-elevated rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-border-delicate shadow-2xl relative max-h-[90vh] overflow-y-auto">
-    <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-cream text-sand-neutral hover:text-espresso-deep flex items-center justify-center">
-      <span class="material-symbols-outlined text-[18px]">close</span>
+<div id="productDetailModal" onclick="if (event.target === this) closeDetailModal()" class="fixed inset-0 z-[80] bg-espresso-deep/60 backdrop-blur-md hidden items-center justify-center p-4">
+  <div class="bg-surface-elevated rounded-3xl max-w-lg w-full p-5 sm:p-6 border border-border-delicate shadow-2xl relative max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-surface-cream text-sand-neutral hover:text-espresso-deep hover:bg-blush-soft flex items-center justify-center cursor-pointer shadow-xs transition-colors" aria-label="Tutup modal detail">
+      <span class="material-symbols-outlined text-[18px] pointer-events-none">close</span>
     </button>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="h-56 sm:h-64 rounded-2xl overflow-hidden bg-surface-cream">
-        <img id="modalImg" src="" alt="" class="w-full h-full object-cover"/>
+        <img id="modalImg" src="{{ asset('images/logo.jpg') }}" alt="Detail Buket" class="w-full h-full object-cover"/>
       </div>
       <div class="flex flex-col justify-between">
         <div>
@@ -432,12 +435,19 @@
             <span id="modalStrikePrice" class="text-xs text-sand-neutral line-through"></span>
             <span id="modalDiscountBadge" class="text-[10px] font-bold text-rose-accent bg-blush-soft px-1.5 py-0.5 rounded border border-border-delicate hidden"></span>
           </div>
-          <p id="modalDesc" class="text-xs text-sand-neutral leading-relaxed mb-3"></p>
+          <p id="modalDesc" class="text-xs text-sand-neutral leading-relaxed mb-3 text-justify"></p>
+          <div id="modalVariations" class="space-y-1 mb-3 text-xs"></div>
 
           <!-- Pre-Order Notice Badge -->
           <div class="mb-2 py-1.5 px-3 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center gap-2 text-[11px] text-amber-900 font-bold">
             <span class="material-symbols-outlined text-[15px] text-amber-700 shrink-0">schedule</span>
-            <span>Pre-Order (PO) 5 Hari Kerja</span>
+            <span id="modalEstDays">Estimasi Normal: 1-3 hari</span>
+          </div>
+
+          <!-- Mendesak Notice Badge -->
+          <div class="mb-2.5 py-1.5 px-3 rounded-xl bg-blush-soft/90 border border-primary/25 flex items-start gap-2 text-[10px] text-espresso-deep">
+            <span class="material-symbols-outlined text-[14px] text-primary shrink-0 mt-0.5">bolt</span>
+            <span><strong>Bisa pesan mendesak</strong> asalkan ketersediaan stok &amp; bahan masih ada (bisa ditanyakan dulu ke admin via WhatsApp).</span>
           </div>
 
           <!-- Free Greeting Card Badge -->
@@ -527,9 +537,9 @@
       const chipKey = btn.getAttribute('data-key');
       const isSelected = activeCategories.includes(chipKey);
       if (isSelected) {
-        btn.className = 'category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-primary text-white border-primary shadow-xs';
+        btn.className = 'category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-primary text-white border-primary shadow-xs';
       } else {
-        btn.className = 'category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all bg-surface-cream text-espresso-deep border-border-delicate hover:bg-blush-soft';
+        btn.className = 'category-chip px-4 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-[#FCF7F0] text-espresso-deep border-[#E3D5C9] hover:bg-[#FDF1EB]';
       }
     });
   }
@@ -556,9 +566,9 @@
       const chipKey = btn.getAttribute('data-key');
       const isSelected = activeMoments.includes(chipKey);
       if (isSelected) {
-        btn.className = 'moment-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 bg-primary text-white border-primary shadow-xs';
+        btn.className = 'moment-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer bg-primary text-white border-primary shadow-xs';
       } else {
-        btn.className = 'moment-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 bg-surface-cream text-espresso-deep border-border-delicate hover:bg-blush-soft';
+        btn.className = 'moment-chip px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all flex items-center gap-1.5 cursor-pointer bg-[#FCF7F0] text-espresso-deep border-[#E3D5C9] hover:bg-[#FDF1EB]';
       }
     });
   }
@@ -579,6 +589,22 @@
       }
     }
     document.getElementById('modalDesc').textContent = product.description || 'Rangkaian buket artisanal estetik.';
+    const estEl = document.getElementById('modalEstDays');
+    if (estEl) {
+      estEl.textContent = 'Estimasi Normal: ' + (product.estimated_days ? product.estimated_days : '1-3 hari');
+    }
+
+    const varContainer = document.getElementById('modalVariations');
+    if (varContainer) {
+      varContainer.innerHTML = '';
+      if (product.variations && Object.keys(product.variations).length > 0) {
+        for (const [key, options] of Object.entries(product.variations)) {
+          const div = document.createElement('div');
+          div.innerHTML = `<span class="font-bold text-espresso-deep">${key}:</span> <span class="text-sand-neutral">${Array.isArray(options) ? options.join(', ') : options}</span>`;
+          varContainer.appendChild(div);
+        }
+      }
+    }
 
     const waText = encodeURIComponent(`Saya ingin memesan produk ${product.name}.`);
     document.getElementById('modalWaBtn').href = `https://wa.me/628988049690?text=${waText}`;
@@ -591,5 +617,11 @@
     document.getElementById('productDetailModal').classList.add('hidden');
     document.getElementById('productDetailModal').classList.remove('flex');
   }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeDetailModal();
+    }
+  });
 </script>
 @endsection

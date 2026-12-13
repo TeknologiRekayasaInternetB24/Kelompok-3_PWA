@@ -91,15 +91,15 @@
     .animate-delay-200 { animation-delay: 200ms; }
     .animate-delay-300 { animation-delay: 300ms; }
 
-    /* Admin Artisanal Scroll-Reveal & Staggered Animations (Konsisten di seluruh halaman admin) */
+    /* Admin Artisanal Scroll-Reveal & Staggered Animations (Bergantian Satu-Satu di Owner & Karyawan) */
     .stagger-item,
     .luxe-card,
     .scroll-reveal,
     tbody tr {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.25s cubic-bezier(0.16, 1, 0.3, 1),
                   box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
                   border-color 0.25s ease,
                   background-color 0.25s ease !important;
@@ -110,7 +110,7 @@
     .scroll-reveal.is-revealed,
     tbody tr.is-revealed {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
     .luxe-card.is-revealed:hover {
       transform: translateY(-4px);
@@ -288,6 +288,79 @@
         opacity: 1;
         transform: scale(1) translateY(0);
       }
+    }
+
+    /* ========================================================
+       ARTISANAL ATELIER FORM SYSTEM (Konsisten, Hangat & Elegan)
+       Menghilangkan kesan form polos/putih saja di seluruh portal
+       ======================================================== */
+    .atelier-section,
+    form .bg-surface-cream\/50 {
+      background: linear-gradient(145deg, #FCF8F3 0%, #FAF1E7 58%, #FDF3EE 100%) !important;
+      border-color: #E7D9CE !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 10px -4px rgba(74, 62, 57, 0.05);
+    }
+
+    main form input[type="text"]:not(.luxe-skip-tint),
+    main form input[type="email"]:not(.luxe-skip-tint),
+    main form input[type="password"]:not(.luxe-skip-tint),
+    main form input[type="number"]:not(.luxe-skip-tint),
+    main form input[type="search"]:not(.luxe-skip-tint),
+    main form input[type="tel"]:not(.luxe-skip-tint),
+    main form input[type="url"]:not(.luxe-skip-tint),
+    main form input[type="date"]:not(.luxe-skip-tint),
+    main form textarea:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="text"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="email"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="password"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="number"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="search"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="tel"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="url"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="date"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet input[type="file"]:not(.luxe-skip-tint),
+    .luxe-floating-sheet textarea:not(.luxe-skip-tint),
+    .luxe-modal-pop input[type="text"]:not(.luxe-skip-tint),
+    .luxe-modal-pop input[type="email"]:not(.luxe-skip-tint),
+    .luxe-modal-pop input[type="password"]:not(.luxe-skip-tint),
+    .luxe-modal-pop input[type="number"]:not(.luxe-skip-tint),
+    .luxe-modal-pop input[type="date"]:not(.luxe-skip-tint),
+    .luxe-modal-pop input[type="file"]:not(.luxe-skip-tint),
+    .luxe-modal-pop textarea:not(.luxe-skip-tint),
+    .luxe-select-trigger {
+      background-color: #FCF7F0 !important;
+      border-color: #E3D5C9 !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    main form input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):hover,
+    main form textarea:hover,
+    .luxe-floating-sheet input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):hover,
+    .luxe-floating-sheet textarea:hover,
+    .luxe-modal-pop input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):hover,
+    .luxe-modal-pop textarea:hover,
+    .luxe-select-trigger:not(:disabled):hover {
+      background-color: #FDF1EB !important;
+      border-color: #DCA7A2 !important;
+    }
+
+    main form input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+    main form textarea:focus,
+    .luxe-floating-sheet input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+    .luxe-floating-sheet textarea:focus,
+    .luxe-modal-pop input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus,
+    .luxe-modal-pop textarea:focus,
+    .luxe-select-trigger.is-open {
+      background-color: #FFFDFB !important;
+      border-color: #944745 !important;
+      box-shadow: 0 0 0 3px rgba(231, 138, 134, 0.22) !important;
+      outline: none !important;
+    }
+
+    .luxe-select-search {
+      cursor: text !important;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
   </style>
 </head>
@@ -638,7 +711,7 @@
       <div>
         <h3 class="font-serif text-lg font-bold text-espresso-deep">Peringatan Keamanan Sesi</h3>
         <p class="text-xs text-sand-neutral mt-1 leading-relaxed">
-          Tidak ada aktivitas terdeteksi. Sesi pengelola Anda akan otomatis keluar dalam <span id="idleCountdownSec" class="font-bold text-primary font-mono text-sm">30</span> detik demi menjaga keamanan data toko.
+          Tidak ada aktivitas terdeteksi. Sesi pengelola Anda akan otomatis keluar dalam <span id="idleCountdownSec" class="font-bold text-primary text-sm">30</span> detik demi menjaga keamanan data toko.
         </p>
       </div>
       <div class="flex items-center gap-2 pt-2">
@@ -660,7 +733,7 @@
       <div>
         <h3 class="font-serif text-lg font-bold text-espresso-deep">Konfirmasi Keluar Sistem</h3>
         <p class="text-xs text-sand-neutral mt-1 leading-relaxed">
-          Apakah Anda yakin ingin mengakhiri sesi pengelola toko ini? Anda perlu memasukkan email & password kembali untuk mengakses dashboard.
+          Apakah Anda yakin ingin mengakhiri sesi pengelola toko ini? Anda perlu memasukkan username &amp; kata sandi kembali untuk mengakses dashboard.
         </p>
       </div>
       <div class="flex items-center gap-2.5 pt-2">
@@ -822,70 +895,431 @@
   <!-- ADMIN ARTISANAL SCROLL REVEAL ENGINE (Konsisten & Halus di seluruh halaman admin) -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      const cardSelector = '.luxe-card, .stagger-item, .scroll-reveal';
-      const cards = document.querySelectorAll(cardSelector);
+      const revealEls = Array.from(document.querySelectorAll('.luxe-card, .stagger-item, .scroll-reveal, table tbody tr'));
+      const adminQueue = [];
+      let adminTimer = null;
 
-      if (!('IntersectionObserver' in window)) {
-        document.querySelectorAll('.luxe-card, tbody tr, .stagger-item, .scroll-reveal').forEach(el => {
+      function drainAdminQueue() {
+        if (adminQueue.length === 0) {
+          adminTimer = null;
+          return;
+        }
+        const el = adminQueue.shift();
+        if (el && !el.classList.contains('hidden') && !el.classList.contains('is-revealed')) {
           el.classList.add('is-revealed');
-        });
-        return;
+        }
+        adminTimer = setTimeout(drainAdminQueue, 220);
       }
 
-      // 1. Observe Individual Cards & Bento Blocks
-      const cardObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const el = entry.target;
-            if (el.classList.contains('hidden')) return;
+      function enqueueAdmin(el) {
+        if (el.classList.contains('hidden') || el.dataset.queued === '1' || el.classList.contains('is-revealed')) return;
+        el.dataset.queued = '1';
+        adminQueue.push(el);
+        if (!adminTimer) {
+          adminTimer = setTimeout(drainAdminQueue, 35);
+        }
+      }
 
-            let delay = 0;
-            const parent = el.parentElement;
-            if (parent) {
-              const siblings = Array.from(parent.children).filter(c => c.matches(cardSelector) && !c.classList.contains('hidden'));
-              const idx = siblings.indexOf(el);
-              if (idx >= 0) {
-                delay = Math.min(idx, 5) * 110;
-              }
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-revealed'));
+      } else {
+        const adminObserver = new IntersectionObserver((entries, observer) => {
+          const visible = entries
+            .filter(e => e.isIntersecting && !e.target.classList.contains('hidden'))
+            .sort((a, b) => {
+              const ra = a.boundingClientRect;
+              const rb = b.boundingClientRect;
+              return Math.abs(ra.top - rb.top) > 12 ? ra.top - rb.top : ra.left - rb.left;
+            });
+
+          visible.forEach(entry => {
+            enqueueAdmin(entry.target);
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+
+        revealEls.forEach(el => adminObserver.observe(el));
+      }
+
+      if (typeof window.initLuxeSelects === 'function') {
+        window.initLuxeSelects();
+      }
+    });
+
+    (function() {
+      let activePortal = null;
+      let activeSelect = null;
+      let hookedPrototype = false;
+
+      function ensureProtoHooks() {
+        if (hookedPrototype) return;
+        hookedPrototype = true;
+
+        const valDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        if (valDesc && valDesc.configurable) {
+          Object.defineProperty(HTMLSelectElement.prototype, 'value', {
+            get() {
+              return valDesc.get.call(this);
+            },
+            set(newVal) {
+              valDesc.set.call(this, newVal);
+              if (typeof this._luxeSync === 'function') this._luxeSync();
+            }
+          });
+        }
+
+        const disDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'disabled');
+        if (disDesc && disDesc.configurable) {
+          Object.defineProperty(HTMLSelectElement.prototype, 'disabled', {
+            get() {
+              return disDesc.get.call(this);
+            },
+            set(isDis) {
+              disDesc.set.call(this, isDis);
+              if (typeof this._luxeSync === 'function') this._luxeSync();
+            }
+          });
+        }
+      }
+
+      function closePortal() {
+        if (activePortal) {
+          activePortal.remove();
+          activePortal = null;
+        }
+        if (activeSelect && activeSelect._luxeTrigger) {
+          activeSelect._luxeTrigger.classList.remove('is-open');
+        }
+        activeSelect = null;
+      }
+
+      function inferSelectTitle(sel) {
+        if (sel.getAttribute('data-luxe-title')) return sel.getAttribute('data-luxe-title');
+        const luxeWrap = sel.closest('.luxe-select-wrapper');
+        let container = luxeWrap ? luxeWrap.parentElement : sel.parentElement;
+        for (let depth = 0; depth < 2 && container; depth++) {
+          const lbl = container.querySelector(':scope > label, :scope > div > label');
+          if (lbl) {
+            const raw = lbl.textContent.replace(/\*/g, '').replace(/\(Opsional\)/gi, '').replace(/\s+/g, ' ').trim();
+            if (raw) {
+              return /^pilih\b/i.test(raw) ? raw : 'Pilih ' + raw;
+            }
+          }
+          container = container.parentElement;
+        }
+        if (sel.getAttribute('title')) return sel.getAttribute('title');
+        if (sel.getAttribute('aria-label')) return sel.getAttribute('aria-label');
+        const firstOpt = sel.options[0]?.textContent?.replace(/^--\s*|\s*--$/g, '').trim();
+        if (firstOpt) {
+          return firstOpt;
+        }
+        return 'Pilih Opsi';
+      }
+
+      function isPlaceholderOption(opt) {
+        if (!opt) return true;
+        const txt = (opt.textContent || '').trim();
+        return opt.value === '' && (txt.startsWith('--') || txt.startsWith('Pilih') || txt === '');
+      }
+
+      function parseOptionDisplay(text) {
+        const clean = (text || '').trim();
+        const priceIdx = clean.lastIndexOf(' - Rp ');
+        if (priceIdx > 0) {
+          return {
+            title: clean.slice(0, priceIdx).trim(),
+            subtitle: clean.slice(priceIdx + 3).trim()
+          };
+        }
+        const parenMatch = clean.match(/^(.+?)\s*\(([^()]+)\)$/);
+        if (parenMatch && parenMatch[1].trim().length > 1) {
+          return {
+            title: parenMatch[1].trim(),
+            subtitle: parenMatch[2].trim()
+          };
+        }
+        return { title: clean, subtitle: '' };
+      }
+
+      function getOptionInitials(title, val) {
+        if (val === '__new__' || val === '__custom__') return '+';
+        const clean = (title || '').replace(/^--\s*|\s*--$/g, '').trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (words.length >= 2) {
+          return (words[0][0] + words[1][0]).toUpperCase();
+        }
+        return (clean.slice(0, 2) || '•').toUpperCase();
+      }
+
+      function openPortal(sel) {
+        if (sel.disabled) return;
+        const wasSame = activeSelect === sel;
+        closePortal();
+        if (wasSame) return;
+
+        document.getElementById('datePickerDropdown')?.classList.add('hidden');
+        document.getElementById('floristPickerDropdown')?.classList.add('hidden');
+
+        activeSelect = sel;
+        const trigger = sel._luxeTrigger;
+        trigger.classList.add('is-open');
+
+        const rect = trigger.getBoundingClientRect();
+        const portal = document.createElement('div');
+        portal.id = 'luxeSelectPortal';
+        portal.className = 'fixed z-[99999] rounded-2xl bg-surface-ivory border border-[#E3D5C9] shadow-2xl p-3 flex flex-col gap-2';
+
+        const visibleOptions = Array.from(sel.options).filter(opt => !opt.hidden && opt.style.display !== 'none');
+        const hasSearch = visibleOptions.length > 6;
+
+        const panelWidth = Math.min(Math.max(rect.width, 268), 360);
+        let left = rect.left;
+        if (left + panelWidth > window.innerWidth - 12) {
+          left = Math.max(12, window.innerWidth - panelWidth - 12);
+        }
+        if (left < 12) left = 12;
+        portal.style.width = panelWidth + 'px';
+        portal.style.left = left + 'px';
+
+        const title = inferSelectTitle(sel);
+        const hasEmptyOption = visibleOptions.some(o => o.value === '');
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between pb-2 border-b border-border-delicate';
+        header.innerHTML = `
+          <div class="min-w-0 pr-2">
+            <p class="font-serif text-xs font-bold text-espresso-deep truncate"></p>
+            <p class="text-[10px] text-sand-neutral">Pilih salah satu opsi di bawah</p>
+          </div>
+          ${hasEmptyOption ? '<button type="button" class="luxe-reset-btn text-[11px] font-semibold text-primary hover:underline shrink-0 cursor-pointer">Reset</button>' : ''}
+        `;
+        header.querySelector('p.font-serif').textContent = title;
+        if (hasEmptyOption) {
+          header.querySelector('.luxe-reset-btn').onclick = (e) => {
+            e.stopPropagation();
+            sel.value = '';
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            closePortal();
+          };
+        }
+        portal.appendChild(header);
+
+        let searchInput = null;
+        if (hasSearch) {
+          const searchWrap = document.createElement('div');
+          searchWrap.className = 'relative';
+          searchWrap.innerHTML = `
+            <span class="material-symbols-outlined text-[15px] text-sand-neutral absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="text" placeholder="Cari ${title.toLowerCase()}..." class="luxe-select-search w-full pl-8 pr-3 py-1.5 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9] text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent focus:bg-white"/>
+          `;
+          searchInput = searchWrap.querySelector('input');
+          portal.appendChild(searchWrap);
+        }
+
+        const list = document.createElement('div');
+        list.className = 'space-y-1.5 max-h-56 overflow-y-auto luxe-scrollbar pr-0.5';
+
+        function renderList(filterTerm = '') {
+          list.innerHTML = '';
+          const needle = filterTerm.trim().toLowerCase();
+          let count = 0;
+
+          visibleOptions.forEach((opt) => {
+            if (opt.value === '' && isPlaceholderOption(opt) && visibleOptions.length > 1 && needle === '') {
+              return;
+            }
+            if (opt.disabled && opt.value === '') {
+              return;
+            }
+            const rawText = opt.textContent || '';
+            if (needle && !rawText.toLowerCase().includes(needle)) return;
+            count++;
+
+            const isSelected = opt.value === sel.value;
+            const isNewAction = opt.value === '__new__' || opt.value === '__custom__';
+            const parsed = parseOptionDisplay(rawText);
+            const initials = getOptionInitials(parsed.title, opt.value);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = [
+              'w-full p-2.5 rounded-xl border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer',
+              isSelected
+                ? 'bg-blush-soft/75 border-primary shadow-2xs'
+                : (isNewAction
+                    ? 'bg-blush-soft/45 border-rose-accent/50 hover:bg-blush-soft'
+                    : 'bg-[#FFFCF8] border-[#EAE0D5] hover:border-primary hover:bg-blush-soft/40')
+            ].join(' ');
+
+            btn.innerHTML = `
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-full ${isSelected || isNewAction ? 'bg-primary/15 text-primary' : 'bg-surface-cream text-espresso-deep border border-border-delicate'} font-serif font-bold text-[11px] flex items-center justify-center shrink-0"></span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold ${isNewAction ? 'text-primary' : 'text-espresso-deep'} truncate"></p>
+                  ${parsed.subtitle ? '<p class="text-[10px] text-sand-neutral truncate"></p>' : ''}
+                </div>
+              </div>
+              ${isSelected ? '<span class="material-symbols-outlined text-[16px] text-primary shrink-0">check_circle</span>' : ''}
+            `;
+            btn.querySelector('span.rounded-full').textContent = initials;
+            btn.querySelector('p.text-xs').textContent = parsed.title;
+            if (parsed.subtitle) {
+              btn.querySelector('p.text-\\[10px\\]').textContent = parsed.subtitle;
             }
 
-            requestAnimationFrame(() => {
-              setTimeout(() => {
-                el.classList.add('is-revealed');
-              }, delay);
-            });
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              const prev = sel.value;
+              sel.value = opt.value;
+              closePortal();
+              if (prev !== opt.value || opt.value === '__new__' || opt.value === '__custom__') {
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+              }
+            };
+            list.appendChild(btn);
+          });
 
-            observer.unobserve(el);
+          if (count === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'py-4 text-center text-[11px] text-sand-neutral';
+            empty.textContent = 'Tidak ada pilihan yang cocok.';
+            list.appendChild(empty);
           }
+        }
+
+        renderList();
+        portal.appendChild(list);
+
+        if (searchInput) {
+          searchInput.addEventListener('input', () => renderList(searchInput.value));
+          searchInput.addEventListener('click', (e) => e.stopPropagation());
+        }
+
+        document.body.appendChild(portal);
+        activePortal = portal;
+
+        const margin = 12;
+        const gap = 6;
+        const spaceBelow = window.innerHeight - rect.bottom - margin - gap;
+        const spaceAbove = rect.top - margin - gap;
+        const openBelow = spaceBelow >= 190 || spaceBelow >= spaceAbove;
+        const availableSpace = Math.max(150, openBelow ? spaceBelow : spaceAbove);
+
+        const chromeHeight = header.offsetHeight + (searchInput ? 44 : 0) + 34;
+        const maxListHeight = Math.max(96, Math.min(224, availableSpace - chromeHeight));
+        list.style.maxHeight = maxListHeight + 'px';
+
+        const portalHeight = portal.offsetHeight || 240;
+        if (openBelow) {
+          portal.style.top = Math.min(rect.bottom + gap, window.innerHeight - portalHeight - margin) + 'px';
+        } else {
+          portal.style.top = Math.max(margin, rect.top - portalHeight - gap) + 'px';
+        }
+
+        if (searchInput) {
+          setTimeout(() => searchInput.focus(), 20);
+        }
+      }
+
+      window.initLuxeSelects = function() {
+        ensureProtoHooks();
+
+        document.querySelectorAll('select').forEach((sel) => {
+          if (
+            sel.dataset.luxeInit === '1' ||
+            sel.classList.contains('luxe-no-custom') ||
+            sel.id === 'createPickupHour' ||
+            sel.id === 'createPickupMinute' ||
+            sel.id === 'modalPickupHour' ||
+            sel.id === 'modalPickupMinute' ||
+            sel.classList.contains('hour-select') ||
+            sel.classList.contains('minute-select')
+          ) {
+            return;
+          }
+          sel.dataset.luxeInit = '1';
+
+          const isCompact = sel.classList.contains('rounded-full') || sel.classList.contains('text-[11px]') || sel.closest('td');
+          const hasBottomMb = sel.classList.contains('mb-2');
+          const isFullWidth = sel.classList.contains('w-full');
+
+          const wrap = document.createElement('div');
+          wrap.className = 'luxe-select-wrapper relative' +
+            (isFullWidth ? ' w-full' : ' inline-block') +
+            (hasBottomMb ? ' mb-2' : '');
+
+          const trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.className = 'luxe-select-trigger text-left flex items-center justify-between gap-2 cursor-pointer border ' +
+            (isFullWidth ? 'w-full ' : 'w-auto min-w-[138px] ') +
+            (isCompact
+              ? 'px-3.5 py-2 rounded-full text-[11px] font-semibold'
+              : 'px-3.5 py-2.5 rounded-xl text-xs font-semibold');
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'truncate flex-1';
+
+          const chevron = document.createElement('span');
+          chevron.className = 'material-symbols-outlined text-[17px] text-sand-neutral shrink-0 transition-transform duration-200';
+          chevron.textContent = 'expand_more';
+
+          trigger.append(labelSpan, chevron);
+
+          sel.parentNode.insertBefore(wrap, sel);
+          wrap.appendChild(sel);
+          wrap.appendChild(trigger);
+
+          sel.style.position = 'absolute';
+          sel.style.opacity = '0';
+          sel.style.pointerEvents = 'none';
+          sel.style.width = '1px';
+          sel.style.height = '1px';
+          sel.style.bottom = '0';
+          sel.style.left = '12px';
+          sel.tabIndex = -1;
+
+          sel._luxeTrigger = trigger;
+          sel._luxeSync = function() {
+            const selectedOpt = sel.options[sel.selectedIndex] || null;
+            const label = selectedOpt ? selectedOpt.textContent.trim() : '-- Pilih --';
+            labelSpan.textContent = label;
+            const isMuted = !selectedOpt || selectedOpt.value === '';
+            labelSpan.className = 'truncate flex-1 ' + (isMuted ? 'text-sand-neutral font-normal' : 'text-espresso-deep font-semibold');
+            trigger.disabled = !!sel.disabled;
+            trigger.classList.toggle('opacity-55', !!sel.disabled);
+            trigger.classList.toggle('cursor-not-allowed', !!sel.disabled);
+          };
+
+          sel._luxeSync();
+
+          sel.addEventListener('change', () => sel._luxeSync());
+          sel.addEventListener('invalid', () => {
+            trigger.classList.add('ring-2', 'ring-primary');
+            setTimeout(() => trigger.classList.remove('ring-2', 'ring-primary'), 1800);
+          });
+
+          const optObserver = new MutationObserver(() => sel._luxeSync());
+          optObserver.observe(sel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'hidden', 'style'] });
+
+          trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openPortal(sel);
+          });
         });
-      }, {
-        threshold: 0.04,
-        rootMargin: '0px 0px -10px 0px'
+      };
+
+      document.addEventListener('click', (e) => {
+        if (activePortal && !activePortal.contains(e.target) && activeSelect && !activeSelect._luxeTrigger.contains(e.target)) {
+          closePortal();
+        }
       });
 
-      cards.forEach(el => cardObserver.observe(el));
-
-      // 2. Observe Tables (Rows cascade cleanly into view)
-      const tableObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const table = entry.target;
-            const rows = table.querySelectorAll('tbody tr');
-            rows.forEach((row, i) => {
-              setTimeout(() => {
-                row.classList.add('is-revealed');
-              }, Math.min(i, 8) * 110);
-            });
-            observer.unobserve(table);
-          }
-        });
-      }, {
-        threshold: 0.02,
-        rootMargin: '0px 0px -10px 0px'
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closePortal();
       });
 
-      document.querySelectorAll('table').forEach(t => tableObserver.observe(t));
-    });
+      window.addEventListener('resize', () => closePortal());
+    })();
   </script>
 
   @yield('scripts')

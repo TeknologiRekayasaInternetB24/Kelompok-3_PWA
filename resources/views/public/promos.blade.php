@@ -66,7 +66,7 @@
 
             <h3 class="font-serif text-base sm:text-lg font-bold text-espresso-deep mb-1">{{ $promo->title }}</h3>
             
-            <p class="text-xs text-sand-neutral leading-relaxed mb-4">
+            <p class="text-xs text-sand-neutral leading-relaxed mb-4 text-justify">
               @if($promo->product)
                 Berlaku khusus untuk: <span class="font-bold text-espresso-deep">{{ $promo->product->name }}</span>.
               @elseif($promo->category)

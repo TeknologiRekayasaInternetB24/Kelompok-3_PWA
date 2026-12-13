@@ -150,7 +150,7 @@
     .animate-delay-200 { animation-delay: 300ms; }
     .animate-delay-300 { animation-delay: 450ms; }
 
-    /* Artisanal Smooth Stagger & Scroll-Reveal System (Item Bergeser Satu-Satu Mewah, Lembut & Sinematik) */
+    /* Artisanal Smooth Stagger & Scroll-Reveal System (Pop-up Item Bergerak Satu-Satu & Tenang) */
     .scroll-reveal,
     .stagger-item,
     .stagger-container article,
@@ -159,8 +159,8 @@
     .reveal-card,
     .promo-card {
       opacity: 0;
-      transform: translateY(44px);
-      transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1), transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1), transform 1.25s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .scroll-reveal.is-revealed,
@@ -173,7 +173,7 @@
     article.is-revealed,
     a.category-pill.is-revealed {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
     @keyframes shimmerBeam {
       0% { background-position: -200% 0; }
@@ -216,6 +216,46 @@
     }
     .luxe-spring {
       transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    @keyframes shimmerGold {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-gold-beam {
+      background: linear-gradient(90deg, #E8B4A0 0%, #D4A373 25%, #FDFBF7 50%, #D4A373 75%, #E8B4A0 100%);
+      background-size: 200% 100%;
+      animation: shimmerGold 5s infinite linear;
+    }
+
+    /* Artisanal Atelier Form System (Konsisten untuk Form Publik & Login) */
+    .atelier-section,
+    form .bg-surface-cream\/50 {
+      background: linear-gradient(145deg, #FCF8F3 0%, #FAF1E7 58%, #FDF3EE 100%) !important;
+      border-color: #E7D9CE !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 10px -4px rgba(74, 62, 57, 0.05);
+    }
+    main form input[type="text"],
+    main form input[type="email"],
+    main form input[type="password"],
+    main form input[type="number"],
+    main form input[type="search"],
+    main form textarea {
+      background-color: #FCF7F0 !important;
+      border-color: #E3D5C9 !important;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    main form input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):hover,
+    main form textarea:hover {
+      background-color: #FDF1EB !important;
+      border-color: #DCA7A2 !important;
+    }
+    main form input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+    main form textarea:focus {
+      background-color: #FFFDFB !important;
+      border-color: #944745 !important;
+      box-shadow: 0 0 0 3px rgba(231, 138, 134, 0.22) !important;
+      outline: none !important;
     }
   </style>
 
@@ -341,7 +381,6 @@
         </div>
       </div>
     </div>
-    </div>
   </header>
 
   <!-- Flash Messages -->
@@ -367,7 +406,7 @@
 
   <!-- Footer -->
   <footer id="kontak-lokasi" class="w-full bg-surface-ivory border-t border-border-delicate pt-12 pb-10 mt-12">
-    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
       <!-- Pastikan induk menggunakan lg:grid-cols-12 (4 + 2 + 3 + 3 = 12 kolom sejajar) -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 mb-10">
         <!-- Kolom 1: Toko Brand Info (4/12) -->
@@ -379,7 +418,7 @@
               <p class="text-[11px] text-sand-neutral uppercase tracking-wider">Toko Buket Pati, Jawa Tengah</p>
             </div>
           </div>
-          <p class="text-xs text-sand-neutral leading-relaxed">
+          <p class="text-xs text-sand-neutral leading-relaxed text-justify">
             Toko buket di Sukoharjo Ngulaan, Wedarijaksa, Pati. Menghadirkan buket satin awet selamanya, bunga artificial pastel, buket snack manis, buket uang rapi, dan buket kupu-kupu bercahaya LED.
           </p>
           <div class="flex items-center gap-2 pt-1">
@@ -403,17 +442,17 @@
         <div class="flex flex-col gap-2.5 lg:col-span-3">
           <h4 class="font-serif text-sm font-bold text-espresso-deep mb-0.5">Layanan Pengambilan</h4>
           <div class="flex items-start gap-2 text-xs text-sand-neutral">
-            <span class="material-symbols-outlined text-sage-accent text-[16px] mt-0.5">schedule</span>
-            <div>
+            <span class="material-symbols-outlined text-sage-accent text-[16px] mt-0.5 shrink-0">schedule</span>
+            <div class="flex-1 min-w-0">
               <p class="font-semibold text-espresso-deep">Jam Operasional:</p>
-              <p class="leading-relaxed">Buka setiap Hari<br>Jam 08.00 - 20.00 WIB</p>
+              <p class="leading-relaxed"><span>Buka Setiap Hari</span><br/><span>Jam 08.00 – 20.00 WIB</span></p>
             </div>
           </div>
           <div class="flex items-start gap-2 text-xs text-sand-neutral">
-            <span class="material-symbols-outlined text-sage-accent text-[16px] mt-0.5">storefront</span>
-            <div>
+            <span class="material-symbols-outlined text-sage-accent text-[16px] mt-0.5 shrink-0">storefront</span>
+            <div class="flex-1 min-w-0">
               <p class="font-semibold text-espresso-deep">Pengambilan di Toko:</p>
-              <p class="leading-relaxed">Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati.</p>
+              <p class="leading-relaxed text-justify">Ds. Sukoharjo Ngulaan, Wedarijaksa, Pati.</p>
             </div>
           </div>
         </div>
@@ -422,10 +461,10 @@
         <div class="flex flex-col gap-2.5 lg:col-span-3">
           <h4 class="font-serif text-sm font-bold text-espresso-deep mb-0.5">Alamat Toko Resmi</h4>
           <div class="flex items-start gap-2 text-xs text-sand-neutral">
-            <span class="material-symbols-outlined text-primary text-[16px] mt-0.5">location_on</span>
-            <div>
-              <p class="font-semibold text-espresso-deep">Toko AYE Bouquet & Gift</p>
-              <p class="leading-relaxed">Ds. Sukoharjo Ngulaan RT 02/03, Kec. Wedarijaksa, Kabupaten Pati, Jawa Tengah 59152</p>
+            <span class="material-symbols-outlined text-primary text-[16px] mt-0.5 shrink-0">location_on</span>
+            <div class="flex-1 min-w-0">
+              <p class="font-semibold text-espresso-deep">Toko AYE Bouquet &amp; Gift</p>
+              <p class="leading-relaxed text-justify">Ds. Sukoharjo Ngulaan RT 02/03, Kec. Wedarijaksa, Kabupaten Pati, Jawa Tengah 59152</p>
             </div>
           </div>
         </div>
@@ -475,7 +514,7 @@
   </nav>
 
   <!-- ANNOUNCEMENT NOTIFICATION DRAWER (SLIDE-OVER DARI SISI KANAN) -->
-  <div id="announcementModal" class="fixed inset-0 z-50 hidden">
+  <div id="announcementModal" class="fixed inset-0 z-[75] hidden">
     <!-- Backdrop with Fade Animation -->
     <div id="announcementModalBackdrop" class="fixed inset-0 luxe-backdrop transition-opacity duration-500 ease-out opacity-0 cursor-pointer" onclick="closeAnnouncementModal()"></div>
     
@@ -585,52 +624,65 @@
     }
   </script>
 
-  <!-- LUXURY SCROLL REVEAL ENGINE (Hanya Bergeser Saat Di-Scroll Masuk Layar) -->
+  <!-- LUXURY SEQUENTIAL POP-UP SCROLL REVEAL ENGINE (Bergerak Satu Per Satu Saat Masuk Layar) -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
+      const revealSelector = '.scroll-reveal, .stagger-container > article, #katalog-produk article, #flash-sale-section article, .reveal-card, .promo-card';
+      const itemsToReveal = Array.from(document.querySelectorAll(revealSelector));
+
+      const revealQueue = [];
+      let queueTimer = null;
+
+      function drainQueue() {
+        if (revealQueue.length === 0) {
+          queueTimer = null;
+          return;
+        }
+        const nextEl = revealQueue.shift();
+        if (nextEl && !nextEl.classList.contains('is-revealed')) {
+          nextEl.classList.add('is-revealed');
+        }
+        queueTimer = setTimeout(drainQueue, 220);
+      }
+
+      function enqueueReveal(el) {
+        if (el.dataset.queued === '1' || el.classList.contains('is-revealed')) return;
+        el.dataset.queued = '1';
+        revealQueue.push(el);
+        if (!queueTimer) {
+          queueTimer = setTimeout(drainQueue, 40);
+        }
+      }
+
       if ('IntersectionObserver' in window) {
-        // Observer untuk setiap item / card: HANYA bergeser saat benar-benar di-scroll masuk ke viewport pengguna
         const cardObserver = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const el = entry.target;
-              
-              // Hitung index relatif di dalam container induk untuk efek stagger bergeser satu-satu
-              const parent = el.parentElement;
-              let delay = 0;
-              if (parent) {
-                const siblings = Array.from(parent.children).filter(child => child.classList.contains('scroll-reveal') || child.tagName === el.tagName);
-                const index = siblings.indexOf(el);
-                if (index >= 0) {
-                  // Beri jeda bergeser satu-satu per kartu dalam satu baris pandangan
-                  delay = (index % 4) * 160;
-                }
-              }
+          const intersecting = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => {
+              const ra = a.boundingClientRect;
+              const rb = b.boundingClientRect;
+              return Math.abs(ra.top - rb.top) > 12 ? ra.top - rb.top : ra.left - rb.left;
+            });
 
-              setTimeout(() => {
-                el.classList.add('is-revealed');
-              }, delay);
-
-              obs.unobserve(el);
-            }
+          intersecting.forEach(entry => {
+            enqueueReveal(entry.target);
+            obs.unobserve(entry.target);
           });
         }, {
-          threshold: 0.08, // Elemen harus minimal 8% masuk ke layar saat di-scroll
-          rootMargin: '0px 0px -25px 0px' // Tidak langsung jalan otomatis sebelum di-scroll ke bawah
+          threshold: 0.04,
+          rootMargin: '0px 0px -15px 0px'
         });
 
-        // Daftarkan setiap kartu produk dan seksi konten secara individual (TIDAK ADA timer paksa otomatis)
-        const itemsToReveal = document.querySelectorAll('.scroll-reveal, .stagger-container > article, #katalog-produk article, #flash-sale-section article, .reveal-card, .promo-card');
-        itemsToReveal.forEach(el => {
-          cardObserver.observe(el);
-        });
-
+        itemsToReveal.forEach(el => cardObserver.observe(el));
       } else {
-        // Fallback untuk browser lawas tanpa IntersectionObserver
-        document.querySelectorAll('.scroll-reveal, article').forEach(el => {
-          el.classList.add('is-revealed');
-        });
+        itemsToReveal.forEach(el => el.classList.add('is-revealed'));
       }
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeAnnouncementModal();
+        }
+      });
     });
   </script>
 

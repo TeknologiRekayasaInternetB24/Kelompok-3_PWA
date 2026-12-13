@@ -27,7 +27,7 @@
   }
 </style>
 
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -174,60 +174,60 @@
       <table class="w-full text-left text-xs border-collapse">
         <thead>
           <tr class="bg-surface-cream text-sand-neutral font-semibold uppercase tracking-wider border-b border-border-delicate">
-            <th class="py-3 px-3.5 whitespace-nowrap text-[11px]">Nama Lengkap & Profil</th>
-            <th class="py-3 px-3.5 whitespace-nowrap text-[11px]">Username</th>
-            <th class="py-3 px-3.5 whitespace-nowrap text-[11px]">Email</th>
-            <th class="py-3 px-3.5 whitespace-nowrap text-[11px]">Hak Akses (Role)</th>
-            <th class="py-3 px-3.5 whitespace-nowrap text-[11px]">No. HP / WhatsApp</th>
-            <th class="py-3 px-3.5 text-center whitespace-nowrap text-[11px]">Status</th>
-            <th class="py-3 px-3.5 text-right whitespace-nowrap text-[11px]">Aksi</th>
+            <th class="py-3 px-2 whitespace-nowrap text-[11px]">Nama &amp; Profil</th>
+            <th class="py-3 px-2 whitespace-nowrap text-[11px]">Username</th>
+            <th class="py-3 px-2 whitespace-nowrap text-[11px]">Email</th>
+            <th class="py-3 px-2 whitespace-nowrap text-[11px]">Role</th>
+            <th class="py-3 px-2 whitespace-nowrap text-[11px]">Kontak / WA</th>
+            <th class="py-3 px-2 text-center whitespace-nowrap text-[11px]">Status</th>
+            <th class="py-3 px-2 text-right whitespace-nowrap text-[11px]">Aksi</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border-delicate">
           @forelse($users as $user)
             <tr class="hover:bg-surface-cream/30 transition-colors {{ !$user->is_active ? 'bg-gray-50/50 opacity-75' : '' }}">
               <!-- Nama Lengkap & Profil -->
-              <td class="py-3 px-3.5 whitespace-nowrap align-middle">
-                <div class="flex items-center gap-3 whitespace-nowrap">
-                  <img src="{{ $user->avatar ?: asset('images/logo.jpg') }}" alt="{{ $user->name }}" class="w-9 h-9 rounded-full object-cover ring-2 ring-blush-soft shrink-0" onerror="this.onerror=null;this.src='{{ asset('images/logo.jpg') }}';"/>
-                  <div class="whitespace-nowrap">
-                    <h4 class="font-bold text-xs sm:text-sm text-espresso-deep leading-tight whitespace-nowrap">{{ $user->name }}</h4>
-                    <span class="text-[11px] text-sand-neutral block mt-0.5 whitespace-nowrap">Bergabung {{ $user->created_at->timezone('Asia/Jakarta')->format('d M Y') }}</span>
+              <td class="py-3 px-2 align-middle">
+                <div class="flex items-center gap-2 min-w-0">
+                  <img src="{{ $user->avatar ?: asset('images/logo.jpg') }}" alt="{{ $user->name }}" class="w-8 h-8 rounded-full object-cover ring-2 ring-blush-soft shrink-0" onerror="this.onerror=null;this.src='{{ asset('images/logo.jpg') }}';"/>
+                  <div class="min-w-0">
+                    <h4 class="font-bold text-xs text-espresso-deep leading-tight max-w-[115px] xl:max-w-[165px] truncate" title="{{ $user->name }}">{{ $user->name }}</h4>
+                    <span class="text-[10px] text-sand-neutral block mt-0.5 whitespace-nowrap">Sejak {{ $user->created_at->timezone('Asia/Jakarta')->format('d M Y') }}</span>
                   </div>
                 </div>
               </td>
 
               <!-- Username -->
-              <td class="py-3 px-3.5 whitespace-nowrap align-middle">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-surface-cream font-mono font-semibold text-espresso-deep border border-border-delicate text-xs whitespace-nowrap shadow-2xs">
-                  <span class="text-sand-neutral/90 mr-0.5 font-sans">&#64;</span>{{ $user->username }}
+              <td class="py-3 px-2 whitespace-nowrap align-middle">
+                <span class="inline-flex items-center px-1.5 py-0.5 rounded-lg bg-surface-cream font-semibold text-espresso-deep border border-border-delicate text-[11px] whitespace-nowrap shadow-2xs">
+                  <span class="text-sand-neutral/90 mr-0.5">&#64;</span>{{ $user->username }}
                 </span>
               </td>
 
               <!-- Email -->
-              <td class="py-3 px-3.5 whitespace-nowrap align-middle text-sand-neutral font-medium text-xs">
-                {{ $user->email }}
+              <td class="py-3 px-2 align-middle text-sand-neutral font-medium text-[11px]">
+                <span class="block max-w-[115px] xl:max-w-[180px] truncate" title="{{ $user->email }}">{{ $user->email }}</span>
               </td>
 
               <!-- Role / Hak Akses -->
-              <td class="py-3 px-3.5 whitespace-nowrap align-middle">
+              <td class="py-3 px-2 whitespace-nowrap align-middle">
                 @if($user->role === 'owner')
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blush-soft text-primary border border-primary/20 whitespace-nowrap">
-                    <span class="material-symbols-outlined text-[13px]">shield_person</span>
-                    <span>Owner Toko</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blush-soft text-primary border border-primary/20 whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[12px]">shield_person</span>
+                    <span>Owner</span>
                   </span>
                 @else
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary-container text-secondary whitespace-nowrap">
-                    <span class="material-symbols-outlined text-[13px]">badge</span>
-                    <span>Karyawan Toko</span>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-secondary-container text-secondary whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[12px]">badge</span>
+                    <span>Karyawan</span>
                   </span>
                 @endif
               </td>
 
               <!-- No. HP / WhatsApp -->
-              <td class="py-3 px-3.5 whitespace-nowrap align-middle">
-                <div class="flex items-center gap-2 whitespace-nowrap">
-                  <span class="font-medium text-espresso-deep font-mono text-xs whitespace-nowrap">{{ $user->phone ?: '-' }}</span>
+              <td class="py-3 px-2 whitespace-nowrap align-middle">
+                <div class="flex items-center gap-1 whitespace-nowrap">
+                  <span class="font-medium text-espresso-deep text-[11px] whitespace-nowrap">{{ $user->phone ?: '-' }}</span>
                   @if($user->phone)
                     @php
                       $cleanPhone = preg_replace('/[^0-9]/', '', $user->phone);
@@ -235,8 +235,8 @@
                         $cleanPhone = '62' . substr($cleanPhone, 1);
                       }
                     @endphp
-                    <a href="https://wa.me/{{ $cleanPhone }}" target="_blank" class="btn-clickable inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-whatsapp-green text-white text-[10px] font-bold hover:bg-whatsapp-dark shadow-xs transition-transform hover:scale-105 shrink-0 whitespace-nowrap">
-                      <svg class="w-3 h-3 fill-current shrink-0" viewBox="0 0 24 24">
+                    <a href="https://wa.me/{{ $cleanPhone }}" target="_blank" class="btn-clickable inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-whatsapp-green text-white text-[10px] font-bold hover:bg-whatsapp-dark shadow-xs transition-transform hover:scale-105 shrink-0 whitespace-nowrap">
+                      <svg class="w-2.5 h-2.5 fill-current shrink-0" viewBox="0 0 24 24">
                         <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.76.814 2.79.814 3.18 0 5.767-2.587 5.768-5.766.001-3.181-2.585-5.767-5.767-5.767zm0-2c4.28 0 7.768 3.488 7.768 7.768 0 4.28-3.488 7.768-7.768 7.768-1.34 0-2.601-.344-3.702-.951l-4.329 1.134 1.155-4.221c-.689-1.153-1.055-2.483-1.055-3.73 0-4.28 3.488-7.768 7.768-7.768z"></path>
                       </svg>
                       <span>WA</span>
@@ -246,14 +246,14 @@
               </td>
 
               <!-- Status Toggle Switch -->
-              <td class="py-3 px-3.5 text-center whitespace-nowrap align-middle">
+              <td class="py-3 px-2 text-center whitespace-nowrap align-middle">
                 <form action="{{ route('admin.users.toggle', $user->id) }}" method="POST" class="inline m-0 p-0">
                   @csrf
                   <button type="submit" 
-                          class="btn-clickable inline-flex items-center gap-2 px-2.5 py-1 rounded-full border transition-all shadow-2xs hover:scale-105 active:scale-95 cursor-pointer select-none {{ $user->is_active ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100' : 'bg-gray-100 text-gray-500 border-gray-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300' }}" 
+                          class="btn-clickable inline-flex items-center gap-1 px-2 py-1 rounded-full border transition-all shadow-2xs hover:scale-105 active:scale-95 cursor-pointer select-none {{ $user->is_active ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100' : 'bg-gray-100 text-gray-500 border-gray-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300' }}" 
                           title="Klik untuk {{ $user->is_active ? 'menonaktifkan' : 'mengaktifkan' }} akun {{ $user->name }}">
-                    <span class="w-6 h-3.5 rounded-full relative transition-colors duration-200 inline-block shrink-0 {{ $user->is_active ? 'bg-emerald-500' : 'bg-gray-300' }}">
-                      <span class="w-2.5 h-2.5 rounded-full bg-white absolute top-0.5 transition-all duration-200 shadow-2xs {{ $user->is_active ? 'right-0.5' : 'left-0.5' }}"></span>
+                    <span class="w-4.5 h-3 rounded-full relative transition-colors duration-200 inline-block shrink-0 {{ $user->is_active ? 'bg-emerald-500' : 'bg-gray-300' }}">
+                      <span class="w-2 h-2 rounded-full bg-white absolute top-0.5 transition-all duration-200 shadow-2xs {{ $user->is_active ? 'right-0.5' : 'left-0.5' }}"></span>
                     </span>
                     <span class="text-[11px] font-bold tracking-tight">{{ $user->is_active ? 'Aktif' : 'Nonaktif' }}</span>
                   </button>
@@ -261,8 +261,8 @@
               </td>
 
               <!-- Aksi -->
-              <td class="py-3 px-3.5 text-right whitespace-nowrap align-middle">
-                <div class="inline-flex items-center gap-1.5">
+              <td class="py-3 px-2 text-right whitespace-nowrap align-middle">
+                <div class="inline-flex items-center gap-1">
                   <button type="button" onclick="openRevealPasswordModal({{ $user->id }}, '{{ addslashes($user->name) }}', '{{ $user->username }}')" class="btn-clickable p-1.5 rounded-lg bg-surface-cream text-sand-neutral hover:text-primary hover:bg-blush-soft transition-colors cursor-pointer" title="Intip Kata Sandi (Butuh PIN Owner)">
                     <span class="material-symbols-outlined text-[15px]">visibility</span>
                   </button>
@@ -443,10 +443,10 @@
               <span class="material-symbols-outlined text-[16px]">check_circle</span>
               <span>Kata Sandi Asli Terbuka</span>
             </span>
-            <span id="revealCountdown" class="text-[11px] font-mono text-emerald-700 font-semibold">Tutup dalam 25d</span>
+            <span id="revealCountdown" class="text-[11px] text-emerald-700 font-semibold">Tutup dalam 25d</span>
           </div>
-          <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-emerald-200/80 shadow-2xs">
-            <span id="revealedPasswordText" class="font-mono text-base font-bold text-espresso-deep tracking-wider select-all"></span>
+          <div class="flex items-center justify-between gap-2 bg-[#FCF7F0] px-3.5 py-2.5 rounded-xl border border-emerald-200/80 shadow-2xs">
+            <span id="revealedPasswordText" class="text-base font-bold text-espresso-deep tracking-wider select-all"></span>
             <button type="button" onclick="copyRevealedPassword()" id="btnCopyPassword" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs cursor-pointer transition-colors shrink-0">
               <span class="material-symbols-outlined text-[14px]">content_copy</span>
               <span id="copyBtnLabel">Salin</span>

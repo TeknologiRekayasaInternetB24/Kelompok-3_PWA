@@ -3,7 +3,7 @@
 @section('title', 'Manajemen Tag Produk - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -156,7 +156,7 @@
                 </div>
               </td>
 
-              <td class="py-3.5 px-4 font-mono text-sand-neutral">
+              <td class="py-3.5 px-4 text-sand-neutral">
                 {{ $tag->slug }}
               </td>
 
@@ -203,93 +203,114 @@
   </div>
 </div>
 
-<!-- CREATE TAG DRAWER WITH LUXURY SLOW-MOTION SLIDE -->
+<!-- CREATE TAG DRAWER (BESPOKE FLOATING ATELIER SHEET & 3D KINETIC POP) -->
 <div id="createTagDrawer" class="fixed inset-0 z-50 hidden">
-  <div id="createTagBackdrop" onclick="closeCreateTagDrawer()" class="fixed inset-0 bg-espresso-deep/40 backdrop-blur-sm opacity-0 transition-opacity duration-500 ease-out cursor-pointer"></div>
-  <div id="createTagPanel" class="fixed inset-y-0 right-0 max-w-md w-full bg-surface-elevated h-full p-6 sm:p-8 overflow-y-auto luxe-drawer-shadow luxe-scrollbar flex flex-col justify-between border-l border-border-delicate transform translate-x-full transition-transform duration-500 luxe-ease z-10">
-    <div>
-      <div class="flex items-center justify-between pb-4 border-b border-border-delicate mb-6">
-        <div>
-          <h2 class="font-serif text-xl font-bold text-espresso-deep">Tambah Tag Baru</h2>
-          <p class="text-xs text-sand-neutral">Tambahkan label momen atau tema untuk buket toko.</p>
-        </div>
-        <button type="button" onclick="closeCreateTagDrawer()" class="w-8 h-8 rounded-full bg-surface-cream flex items-center justify-center text-sand-neutral hover:text-espresso-deep hover:bg-blush-soft transition-colors cursor-pointer">
-          <span class="material-symbols-outlined text-[18px]">close</span>
-        </button>
-      </div>
+  <div id="createTagBackdrop" onclick="closeCreateTagDrawer()" class="fixed inset-0 luxe-backdrop opacity-0 transition-opacity duration-500 ease-out cursor-pointer"></div>
+  <div id="createTagPanel" class="fixed top-0 bottom-0 right-0 sm:top-3 sm:bottom-3 sm:right-3 w-full sm:max-w-md bg-surface-elevated sm:rounded-[32px] overflow-hidden luxe-floating-sheet luxe-kinetic-out luxe-spring flex flex-col justify-between z-10">
 
-      <form id="createTagForm" method="POST" action="{{ route('admin.tags.store') }}" class="space-y-5">
+    <!-- Top Shimmer Gold Beam -->
+    <div class="h-[2.5px] w-full shimmer-gold-beam shrink-0"></div>
+
+    <!-- Sticky Header -->
+    <div class="sticky top-0 z-20 px-6 sm:px-8 py-4 bg-surface-elevated/95 backdrop-blur-md border-b border-border-delicate flex items-center justify-between shadow-2xs">
+      <div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-espresso-deep">Tambah Tag Baru</h2>
+        <p class="text-xs text-sand-neutral mt-0.5">Tambahkan label momen atau tema untuk buket toko.</p>
+      </div>
+      <button type="button" onclick="closeCreateTagDrawer()" class="w-8 h-8 rounded-full bg-surface-cream flex items-center justify-center text-sand-neutral hover:text-espresso-deep hover:bg-blush-soft transition-colors cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-6 sm:px-8 py-5 luxe-scrollbar">
+      <form id="createTagForm" method="POST" action="{{ route('admin.tags.store') }}" class="space-y-4">
         @csrf
 
-        <!-- Single Primary Visible Input -->
-        <div>
-          <label class="block text-xs font-semibold text-espresso-deep mb-1">Nama Tag *</label>
-          <input type="text" name="name" id="newTagName" required placeholder="Contoh: Buket Wisuda, Valentine, Sempro..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface-cream border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent transition-all"/>
-          <p class="text-[11px] text-sand-neutral mt-1">Cukup isi nama tag, slug dan warna akan otomatis diatur secara elegan.</p>
-        </div>
+        <div class="bg-surface-cream/50 rounded-2xl p-4 sm:p-5 border border-border-delicate space-y-4">
+          <h3 class="font-serif text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-primary">
+            <span class="material-symbols-outlined text-[16px]">sell</span>
+            <span>1. Detail Tag &amp; Tema Buket</span>
+          </h3>
 
-        <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-espresso-deep mb-1">Pilihan Warna Badge</label>
-            <div class="flex items-center gap-2">
-              <input type="color" name="color" value="#88393e" class="w-9 h-9 p-0.5 rounded-lg border border-border-delicate bg-surface-cream cursor-pointer"/>
-              <span class="text-xs text-sand-neutral font-mono">Palette</span>
+            <label class="block text-xs font-semibold text-espresso-deep mb-1">Nama Tag *</label>
+            <input type="text" name="name" id="newTagName" required placeholder="Contoh: Buket Wisuda, Valentine, Sempro..." class="w-full px-3.5 py-2.5 rounded-xl border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent transition-all"/>
+            <p class="text-[11px] text-sand-neutral mt-1">Cukup isi nama tag, slug dan warna akan otomatis diatur secara elegan.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-espresso-deep mb-1">Pilihan Warna Badge</label>
+              <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9]">
+                <input type="color" name="color" value="#88393e" class="w-8 h-8 p-0.5 rounded-lg border border-border-delicate bg-transparent cursor-pointer shrink-0"/>
+                <span class="text-xs text-espresso-deep/80 font-medium font-sans">Palette</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso-deep mb-1">Ikon</label>
+              <input type="text" name="icon" value="sell" placeholder="Contoh: sell, school, favorite" class="w-full px-3.5 py-2.5 rounded-xl border border-border-delicate text-xs text-espresso-deep"/>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-espresso-deep mb-1">Ikon</label>
-            <input type="text" name="icon" value="sell" placeholder="Contoh: sell, school, favorite" class="w-full px-3 py-2 rounded-xl bg-surface-cream border border-border-delicate text-xs text-espresso-deep"/>
-          </div>
-        </div>
-
-        <div class="pt-6 border-t border-border-delicate flex items-center justify-end gap-3">
-          <button type="button" onclick="closeCreateTagDrawer()" class="px-5 py-2.5 rounded-full bg-surface-cream text-espresso-deep text-xs font-semibold hover:bg-blush-soft transition-colors cursor-pointer">Batal</button>
-          <button type="submit" class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-primary text-white text-xs font-bold hover:bg-on-primary-container shadow-md hover:scale-102 transition-all cursor-pointer">
-            <span class="material-symbols-outlined text-[16px]">check_circle</span>
-            <span>Simpan Tag</span>
-          </button>
         </div>
       </form>
+    </div>
+
+    <!-- Sticky Footer -->
+    <div class="sticky bottom-0 z-20 px-6 sm:px-8 py-4 bg-surface-elevated/95 backdrop-blur-md border-t border-border-delicate flex items-center justify-end gap-3 shadow-2xs">
+      <button type="button" onclick="closeCreateTagDrawer()" class="px-5 py-2.5 rounded-full bg-surface-cream text-espresso-deep text-xs font-semibold hover:bg-blush-soft transition-colors cursor-pointer">Batal</button>
+      <button type="submit" form="createTagForm" class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-primary text-white text-xs font-bold hover:bg-on-primary-container shadow-md hover:scale-102 transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-[16px]">check_circle</span>
+        <span>Simpan Tag</span>
+      </button>
     </div>
   </div>
 </div>
 
 <!-- EDIT TAG MODAL WITH POP-UP SCALE ANIMATION -->
 <div id="editTagModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-  <div id="editTagBackdrop" onclick="closeEditTagModal()" class="fixed inset-0 bg-espresso-deep/40 backdrop-blur-sm opacity-0 transition-opacity duration-400 ease-out cursor-pointer"></div>
-  <div id="editTagPanel" class="bg-surface-elevated rounded-3xl max-w-md w-full p-6 border border-border-delicate shadow-2xl relative z-10 transform scale-95 opacity-0 transition-all duration-400 ease-out">
-    <div class="flex items-center justify-between pb-3 border-b border-border-delicate mb-4">
-      <h3 class="font-serif text-lg font-bold text-espresso-deep">Edit Tag Produk</h3>
-      <button type="button" onclick="closeEditTagModal()" class="w-7 h-7 rounded-full bg-surface-cream text-sand-neutral hover:text-espresso-deep hover:bg-blush-soft flex items-center justify-center transition-colors cursor-pointer">
-        <span class="material-symbols-outlined text-[18px]">close</span>
-      </button>
+  <div id="editTagBackdrop" onclick="closeEditTagModal()" class="fixed inset-0 luxe-backdrop opacity-0 transition-opacity duration-400 ease-out cursor-pointer"></div>
+  <div id="editTagPanel" class="luxe-modal-pop bg-surface-elevated rounded-3xl max-w-md w-full overflow-hidden border border-border-delicate shadow-2xl relative z-10 transform scale-95 opacity-0 transition-all duration-400 ease-out">
+    <div class="h-[2.5px] w-full shimmer-gold-beam"></div>
+    <div class="p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-border-delicate mb-4">
+        <h3 class="font-serif text-lg font-bold text-espresso-deep">Edit Tag Produk</h3>
+        <button type="button" onclick="closeEditTagModal()" class="w-7 h-7 rounded-full bg-surface-cream text-sand-neutral hover:text-espresso-deep hover:bg-blush-soft flex items-center justify-center transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <form id="editTagForm" method="POST" action="" class="space-y-4">
+        @csrf
+        @method('PUT')
+
+        <div class="bg-surface-cream/50 rounded-2xl p-4 border border-border-delicate space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-espresso-deep mb-1">Nama Tag *</label>
+            <input type="text" id="editTagName" name="name" required class="w-full px-3.5 py-2.5 rounded-xl border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-espresso-deep mb-1">Warna Badge</label>
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9]">
+                <input type="color" id="editTagColor" name="color" class="w-8 h-8 p-0.5 rounded-lg border border-border-delicate bg-transparent cursor-pointer shrink-0"/>
+                <span class="text-xs text-espresso-deep/80 font-medium font-sans">Palette</span>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-espresso-deep mb-1">Ikon</label>
+              <input type="text" id="editTagIcon" name="icon" class="w-full px-3.5 py-2.5 rounded-xl border border-border-delicate text-xs text-espresso-deep"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-border-delicate flex items-center justify-end gap-3">
+          <button type="button" onclick="closeEditTagModal()" class="px-5 py-2.5 rounded-full bg-surface-cream text-espresso-deep text-xs font-semibold hover:bg-blush-soft transition-colors cursor-pointer">Batal</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-primary text-white text-xs font-bold hover:bg-on-primary-container shadow-md hover:scale-102 transition-all cursor-pointer">Simpan Perubahan</button>
+        </div>
+      </form>
     </div>
-
-    <form id="editTagForm" method="POST" action="" class="space-y-4">
-      @csrf
-      @method('PUT')
-
-      <div>
-        <label class="block text-xs font-semibold text-espresso-deep mb-1">Nama Tag *</label>
-        <input type="text" id="editTagName" name="name" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface-cream border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-semibold text-espresso-deep mb-1">Warna Badge</label>
-          <input type="color" id="editTagColor" name="color" class="w-9 h-9 p-0.5 rounded-lg border border-border-delicate bg-surface-cream cursor-pointer"/>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-espresso-deep mb-1">Ikon</label>
-          <input type="text" id="editTagIcon" name="icon" class="w-full px-3 py-2 rounded-xl bg-surface-cream border border-border-delicate text-xs text-espresso-deep"/>
-        </div>
-      </div>
-
-      <div class="pt-4 border-t border-border-delicate flex items-center justify-end gap-3">
-        <button type="button" onclick="closeEditTagModal()" class="px-5 py-2.5 rounded-full bg-surface-cream text-espresso-deep text-xs font-semibold hover:bg-blush-soft transition-colors cursor-pointer">Batal</button>
-        <button type="submit" class="px-6 py-2.5 rounded-full bg-primary text-white text-xs font-bold hover:bg-on-primary-container shadow-md hover:scale-102 transition-all cursor-pointer">Simpan Perubahan</button>
-      </div>
-    </form>
   </div>
 </div>
 
@@ -303,8 +324,8 @@
     requestAnimationFrame(() => {
       backdrop.classList.remove('opacity-0');
       backdrop.classList.add('opacity-100');
-      panel.classList.remove('translate-x-full');
-      panel.classList.add('translate-x-0');
+      panel.classList.remove('luxe-kinetic-out');
+      panel.classList.add('luxe-kinetic-in');
     });
     setTimeout(() => {
       document.getElementById('newTagName').focus();
@@ -318,12 +339,12 @@
 
     backdrop.classList.remove('opacity-100');
     backdrop.classList.add('opacity-0');
-    panel.classList.remove('translate-x-0');
-    panel.classList.add('translate-x-full');
+    panel.classList.remove('luxe-kinetic-in');
+    panel.classList.add('luxe-kinetic-out');
 
     setTimeout(() => {
       drawer.classList.add('hidden');
-    }, 500);
+    }, 520);
   }
 
   function openEditTagModal(tag) {

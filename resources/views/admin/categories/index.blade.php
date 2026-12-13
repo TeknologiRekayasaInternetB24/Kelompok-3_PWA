@@ -3,7 +3,7 @@
 @section('title', 'Manajemen Kategori Produk - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -151,7 +151,7 @@
                 </div>
               </td>
               <td class="py-4 px-4">
-                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-surface-cream text-espresso-deep border border-border-delicate">
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-surface-cream text-espresso-deep border border-border-delicate">
                   /kategori/{{ $cat->slug }}
                 </span>
               </td>

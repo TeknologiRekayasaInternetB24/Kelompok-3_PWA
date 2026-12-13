@@ -3,7 +3,7 @@
 @section('title', 'Keuangan & Mutasi Kas - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header & Actions -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -45,13 +45,13 @@
           <div class="text-3xl font-bold text-espresso-deep">Rp {{ number_format($totalIn, 0, ',', '.') }}</div>
           <p class="text-xs text-sand-neutral mt-1">Pelunasan buket & DP pesanan</p>
         </div>
-        <div class="mt-4 pt-3 border-t border-border-delicate flex items-center justify-between text-xs">
-          <span class="text-secondary font-semibold flex items-center gap-1">
+        <div class="mt-4 pt-3 border-t border-border-delicate flex items-center justify-between gap-2 text-[11px] whitespace-nowrap">
+          <span class="text-secondary font-semibold flex items-center gap-1 shrink-0">
             <span class="material-symbols-outlined text-[13px]">verified</span>
-            <span>Arus Kas Masuk</span>
+            <span>Arus Masuk</span>
           </span>
-          <button type="button" onclick="openTransactionModal('in')" class="text-secondary font-bold hover:underline flex items-center gap-1 group cursor-pointer">
-            <span>Catat Kas Masuk</span>
+          <button type="button" onclick="openTransactionModal('in')" class="text-secondary font-bold hover:underline flex items-center gap-1 group cursor-pointer shrink-0">
+            <span>Catat Masuk</span>
             <span class="material-symbols-outlined text-[13px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </button>
         </div>
@@ -72,13 +72,13 @@
           <div class="text-3xl font-bold text-espresso-deep">Rp {{ number_format($totalOut, 0, ',', '.') }}</div>
           <p class="text-xs text-sand-neutral mt-1">Belanja pita satin, cellophane & box</p>
         </div>
-        <div class="mt-4 pt-3 border-t border-border-delicate flex items-center justify-between text-xs">
-          <span class="text-primary font-semibold flex items-center gap-1">
-            <span class="material-symbols-outlined text-[13px]">shopping_bag</span>
-            <span>Biaya Bahan & Ops</span>
+        <div class="mt-4 pt-3 border-t border-border-delicate flex items-center justify-between gap-2 text-[11px] whitespace-nowrap">
+          <span class="text-primary font-semibold flex items-center gap-1 shrink-0">
+            <span class="material-symbols-outlined text-[13px] shrink-0">shopping_bag</span>
+            <span>Bahan &amp; Ops</span>
           </span>
-          <button type="button" onclick="openTransactionModal('out')" class="text-primary font-bold hover:underline flex items-center gap-1 group cursor-pointer">
-            <span>Catat Pengeluaran</span>
+          <button type="button" onclick="openTransactionModal('out')" class="text-primary font-bold hover:underline flex items-center gap-1 group cursor-pointer shrink-0">
+            <span>Catat Keluar</span>
             <span class="material-symbols-outlined text-[13px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
           </button>
         </div>
@@ -90,13 +90,13 @@
       <div class="h-1.5 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-secondary animate-shimmer-bar"></div>
       <div class="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs uppercase tracking-wider text-sand-neutral font-semibold">Keuntungan Bersih</span>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-secondary text-[11px] font-bold">Margin {{ $profitMargin }}%</span>
-              <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 shadow-xs border border-emerald-100">
-                <span class="material-symbols-outlined text-[20px]">trending_up</span>
-              </div>
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div class="min-w-0">
+              <span class="text-xs uppercase tracking-wider text-sand-neutral font-semibold block">Keuntungan Bersih</span>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-secondary-container text-secondary text-[10px] font-bold">Margin {{ $profitMargin }}%</span>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 shadow-xs border border-emerald-100">
+              <span class="material-symbols-outlined text-[20px]">trending_up</span>
             </div>
           </div>
           <div class="text-3xl font-bold text-secondary">Rp {{ number_format($netProfit, 0, ',', '.') }}</div>
@@ -104,9 +104,9 @@
             <div class="bg-secondary h-full rounded-full transition-all duration-700" style="width: {{ min(100, max(0, $profitMargin)) }}%;"></div>
           </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-border-delicate flex items-center justify-between text-xs text-sand-neutral">
-          <span>Profit = Kas Masuk - Keluar</span>
-          <span class="font-bold text-secondary">Margin {{ $profitMargin }}%</span>
+        <div class="mt-4 pt-3 border-t border-border-delicate flex items-center justify-between gap-2 text-[11px] text-sand-neutral whitespace-nowrap">
+          <span>Masuk − Keluar</span>
+          <span class="font-bold text-secondary shrink-0">Margin {{ $profitMargin }}%</span>
         </div>
       </div>
     </div>
@@ -202,7 +202,7 @@
             <tr class="hover:bg-surface-cream/30 transition-colors">
               <td class="py-3.5 px-4">
                 <span class="font-bold text-espresso-deep">{{ \Carbon\Carbon::parse($trx->transaction_date)->format('d M Y') }}</span>
-                <span class="block text-[11px] text-sand-neutral font-mono">{{ $trx->reference_number ?: '-' }}</span>
+                <span class="block text-[11px] text-sand-neutral">{{ $trx->reference_number ?: '-' }}</span>
               </td>
 
               <td class="py-3.5 px-4">
@@ -312,11 +312,11 @@
 
           <div class="space-y-3">
             <div class="grid grid-cols-2 gap-2">
-              <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white border border-border-delicate cursor-pointer text-xs font-bold text-secondary hover:bg-surface-cream transition-colors">
+              <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9] cursor-pointer text-xs font-bold text-secondary hover:bg-[#FDF1EB] transition-colors">
                 <input type="radio" name="type" id="typeIn" value="in" checked class="accent-secondary cursor-pointer"/>
                 <span>Kas Masuk</span>
               </label>
-              <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white border border-border-delicate cursor-pointer text-xs font-bold text-primary hover:bg-surface-cream transition-colors">
+              <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-[#FCF7F0] border border-[#E3D5C9] cursor-pointer text-xs font-bold text-primary hover:bg-[#FDF1EB] transition-colors">
                 <input type="radio" name="type" id="typeOut" value="out" class="accent-primary cursor-pointer"/>
                 <span>Kas Keluar</span>
               </label>
@@ -389,7 +389,7 @@
 
             <div>
               <label class="block text-xs font-semibold text-espresso-deep mb-1">Deskripsi / Keterangan *</label>
-              <input type="text" name="description" required placeholder="Contoh: Pembelian pita satin blush pink & lem tembak..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
+              <input type="text" name="description" required placeholder="Contoh: Beli pita satin blush & lem tembak" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
             </div>
 
             <div>

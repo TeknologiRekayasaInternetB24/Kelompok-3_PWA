@@ -63,13 +63,16 @@ class MaterialController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string',
+            'category' => 'required|string|not_in:__new__',
             'current_stock' => 'required|numeric|min:0',
             'minimum_stock' => 'nullable|numeric|min:0',
-            'unit' => 'required|string',
+            'unit' => 'required|string|not_in:__new__',
             'cost_per_unit' => 'nullable|numeric|min:0',
             'supplier' => 'nullable|string',
             'notes' => 'nullable|string',
+        ], [
+            'category.not_in' => 'Silakan simpan kategori bahan terlebih dahulu sebelum menambahkan bahan.',
+            'unit.not_in' => 'Silakan isi dan simpan satuan bahan terlebih dahulu (jangan biarkan opsi "Tambah Satuan Baru..." belum tersimpan).',
         ]);
 
         $validated['minimum_stock'] = $validated['minimum_stock'] ?? 5;
@@ -96,12 +99,15 @@ class MaterialController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category' => 'required|string',
+            'category' => 'required|string|not_in:__new__',
             'minimum_stock' => 'required|numeric|min:0',
-            'unit' => 'required|string',
+            'unit' => 'required|string|not_in:__new__',
             'cost_per_unit' => 'required|numeric|min:0',
             'supplier' => 'nullable|string',
             'notes' => 'nullable|string',
+        ], [
+            'category.not_in' => 'Kategori bahan tidak valid. Silakan pilih atau simpan kategori baru terlebih dahulu.',
+            'unit.not_in' => 'Satuan bahan tidak valid. Silakan pilih atau simpan satuan baru terlebih dahulu.',
         ]);
 
         $material->update($validated);

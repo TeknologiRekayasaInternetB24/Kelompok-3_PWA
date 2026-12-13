@@ -63,7 +63,7 @@
         </div>
       </div>
       <div class="text-right">
-        <span class="text-xs font-mono font-bold text-[#944745] px-3 py-1 bg-[#FCEEE9] rounded-full inline-block mb-1">
+        <span class="text-xs font-bold text-[#944745] px-3 py-1 bg-[#FCEEE9] rounded-full inline-block mb-1">
           {{ $order->order_number }}
         </span>
         <p class="text-xs text-[#8C7A70]">Tanggal: {{ $order->order_date ? \Carbon\Carbon::parse($order->order_date)->format('d/m/Y') : date('d/m/Y') }}</p>

@@ -3,7 +3,7 @@
 @section('title', 'Stok Bahan Baku Toko - AYE Bouquet & Gift Pati')
 
 @section('content')
-<div class="px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
+<div class="px-4 sm:px-8 py-6 max-w-7xl mx-auto w-full space-y-6">
 
   <!-- Header & Actions -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -380,18 +380,25 @@
                     <span>Kelola</span>
                   </button>
                 </div>
-                <select name="category" id="materialCategorySelect" onchange="checkCustomCategory(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent">
+                <select name="category" id="materialCategorySelect" required onchange="checkCustomCategory(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent">
+                  @if($materialCategories->isEmpty())
+                    <option value="" selected disabled>-- Pilih / Tambah Kategori --</option>
+                  @endif
                   @foreach($materialCategories as $cat)
                     <option value="{{ $cat->name }}">{{ $cat->name }}</option>
                   @endforeach
-                  <option value="__new__" class="font-bold text-primary bg-blush-soft">Tambah Kategori Baru...</option>
+                  <option value="__new__" class="font-bold text-primary bg-blush-soft">+ Tambah Kategori Baru...</option>
                 </select>
                 <!-- Inline Input Tambah Kategori Baru -->
                 <div id="inlineCategoryBox" class="hidden mt-2 p-2.5 bg-blush-soft/60 rounded-xl border border-blush-medium/60 space-y-2">
-                  <input type="text" id="newCategoryInput" placeholder="Ketik nama kategori baru..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-1 focus:ring-rose-accent" onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineCategory();}"/>
-                  <div class="flex items-center justify-end gap-1.5">
-                    <button type="button" onclick="cancelInlineCategory()" class="px-2.5 py-1 rounded-md bg-surface-cream text-[11px] font-semibold text-sand-neutral hover:bg-surface-elevated">Batal</button>
-                    <button type="button" onclick="saveInlineCategory()" class="px-3 py-1 rounded-md bg-primary text-white text-[11px] font-bold hover:bg-on-primary-container shadow-sm">Simpan</button>
+                  <input type="text" id="newCategoryInput" placeholder="Ketik nama kategori baru..." class="w-full px-3 py-1.5 rounded-lg bg-[#FCF7F0] border border-[#E3D5C9] text-xs text-espresso-deep focus:outline-none focus:ring-1 focus:ring-rose-accent" onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineCategory();}"/>
+                  <p id="inlineCategoryError" class="hidden text-[10px] text-primary font-semibold"></p>
+                  <div class="flex flex-col gap-1.5">
+                    <span class="text-[10px] text-primary font-medium leading-snug">Klik Simpan agar kategori langsung terpilih</span>
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" onclick="cancelInlineCategory()" class="px-2.5 py-1 rounded-md bg-surface-cream text-[11px] font-semibold text-sand-neutral hover:bg-surface-elevated cursor-pointer">Batal</button>
+                      <button type="button" onclick="saveInlineCategory()" class="px-3 py-1 rounded-md bg-primary text-white text-[11px] font-bold hover:bg-on-primary-container shadow-sm cursor-pointer">Simpan</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -406,17 +413,24 @@
                   </button>
                 </div>
                 <select name="unit" id="materialUnitSelect" required onchange="checkCustomUnit(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent">
+                  @if($materialUnits->isEmpty())
+                    <option value="" selected disabled>-- Pilih / Tambah Satuan --</option>
+                  @endif
                   @foreach($materialUnits as $u)
                     <option value="{{ $u->name }}">{{ $u->name }}</option>
                   @endforeach
-                  <option value="__new__" class="font-bold text-primary bg-blush-soft">Tambah Satuan Baru...</option>
+                  <option value="__new__" class="font-bold text-primary bg-blush-soft">+ Tambah Satuan Baru...</option>
                 </select>
                 <!-- Inline Input Tambah Satuan Baru -->
                 <div id="inlineUnitBox" class="hidden mt-2 p-2.5 bg-blush-soft/60 rounded-xl border border-blush-medium/60 space-y-2">
-                  <input type="text" id="newUnitInput" placeholder="Ketik satuan baru (misal: Pack, Box)..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-1 focus:ring-rose-accent" onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineUnit();}"/>
-                  <div class="flex items-center justify-end gap-1.5">
-                    <button type="button" onclick="cancelInlineUnit()" class="px-2.5 py-1 rounded-md bg-surface-cream text-[11px] font-semibold text-sand-neutral hover:bg-surface-elevated">Batal</button>
-                    <button type="button" onclick="saveInlineUnit()" class="px-3 py-1 rounded-md bg-primary text-white text-[11px] font-bold hover:bg-on-primary-container shadow-sm">Simpan</button>
+                  <input type="text" id="newUnitInput" placeholder="Ketik satuan baru (misal: Roll, Meter, Pack)..." class="w-full px-3 py-1.5 rounded-lg bg-[#FCF7F0] border border-[#E3D5C9] text-xs text-espresso-deep focus:outline-none focus:ring-1 focus:ring-rose-accent" onkeydown="if(event.key==='Enter'){event.preventDefault();saveInlineUnit();}"/>
+                  <p id="inlineUnitError" class="hidden text-[10px] text-primary font-semibold"></p>
+                  <div class="flex flex-col gap-1.5">
+                    <span class="text-[10px] text-primary font-medium leading-snug">Klik Simpan agar satuan langsung terpilih</span>
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button type="button" onclick="cancelInlineUnit()" class="px-2.5 py-1 rounded-md bg-surface-cream text-[11px] font-semibold text-sand-neutral hover:bg-surface-elevated cursor-pointer">Batal</button>
+                      <button type="button" onclick="saveInlineUnit()" class="px-3 py-1 rounded-md bg-primary text-white text-[11px] font-bold hover:bg-on-primary-container shadow-sm cursor-pointer">Simpan</button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -802,17 +816,27 @@
   function cancelInlineOption(kind) {
     const cfg = OPTION_CONFIG[kind];
     document.getElementById(cfg.inlineBoxId).classList.add('hidden');
+    const errEl = document.getElementById(kind === 'category' ? 'inlineCategoryError' : 'inlineUnitError');
+    if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
     const select = document.getElementById(cfg.selectId);
-    if (select.options.length > 1) select.selectedIndex = 0;
+    const validOpt = Array.from(select.options).find(o => o.value && o.value !== '__new__');
+    if (validOpt) {
+      select.value = validOpt.value;
+    } else {
+      select.value = '';
+    }
   }
 
   async function saveInlineOption(kind) {
     const cfg = OPTION_CONFIG[kind];
     const input = document.getElementById(cfg.inlineInputId);
+    const errEl = document.getElementById(kind === 'category' ? 'inlineCategoryError' : 'inlineUnitError');
+    if (errEl) { errEl.classList.add('hidden'); errEl.textContent = ''; }
+
     const name = input.value.trim();
     if (!name) {
       input.focus();
-      return;
+      return false;
     }
 
     try {
@@ -823,8 +847,11 @@
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        alert(data.message || `Gagal menyimpan ${cfg.label} baru.`);
-        return;
+        if (errEl) {
+          errEl.textContent = data.message || `Gagal menyimpan ${cfg.label} baru.`;
+          errEl.classList.remove('hidden');
+        }
+        return false;
       }
       const item = data[cfg.responseKey];
       syncSelectOption(kind, 'add', item.name);
@@ -835,10 +862,59 @@
       }
       document.getElementById(cfg.inlineBoxId).classList.add('hidden');
       input.value = '';
+      return true;
     } catch {
-      alert(`Terjadi kesalahan saat menyimpan ${cfg.label}.`);
+      if (errEl) {
+        errEl.textContent = `Terjadi kesalahan saat menyimpan ${cfg.label}.`;
+        errEl.classList.remove('hidden');
+      }
+      return false;
     }
   }
+
+  document.getElementById('createMaterialForm')?.addEventListener('submit', async function (e) {
+    const catSelect = document.getElementById('materialCategorySelect');
+    const unitSelect = document.getElementById('materialUnitSelect');
+    const catInput = document.getElementById('newCategoryInput');
+    const unitInput = document.getElementById('newUnitInput');
+
+    if ((catSelect && (catSelect.value === '__new__' || catSelect.value === '')) ||
+        (unitSelect && (unitSelect.value === '__new__' || unitSelect.value === ''))) {
+      e.preventDefault();
+
+      if (catSelect && catSelect.value === '__new__') {
+        if (catInput && catInput.value.trim()) {
+          const ok = await saveInlineOption('category');
+          if (!ok) return;
+        } else {
+          document.getElementById('inlineCategoryBox')?.classList.remove('hidden');
+          catInput?.focus();
+          return;
+        }
+      } else if (catSelect && catSelect.value === '') {
+        catSelect.value = '__new__';
+        checkCustomOption('category', catSelect);
+        return;
+      }
+
+      if (unitSelect && unitSelect.value === '__new__') {
+        if (unitInput && unitInput.value.trim()) {
+          const ok = await saveInlineOption('unit');
+          if (!ok) return;
+        } else {
+          document.getElementById('inlineUnitBox')?.classList.remove('hidden');
+          unitInput?.focus();
+          return;
+        }
+      } else if (unitSelect && unitSelect.value === '') {
+        unitSelect.value = '__new__';
+        checkCustomOption('unit', unitSelect);
+        return;
+      }
+
+      this.submit();
+    }
+  });
 
   function checkCustomCategory(select) { checkCustomOption('category', select); }
   function cancelInlineCategory() { cancelInlineOption('category'); }
