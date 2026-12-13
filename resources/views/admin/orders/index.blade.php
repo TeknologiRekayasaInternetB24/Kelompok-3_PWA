@@ -743,25 +743,9 @@
             <input type="date" name="pickup_or_delivery_date" id="modalPickupDate" onchange="refreshPickupPicker('modal', currentEditingPickupTime)" class="w-full px-3 py-2.5 rounded-xl bg-surface-cream border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
           </div>
           <div>
-<<<<<<< HEAD
             <label class="block text-xs font-semibold text-espresso-deep mb-1" for="modalPickupTime">Jam Pengambilan (WIB)</label>
             <input type="time" name="pickup_time" id="modalPickupTime" class="w-full px-3 py-2.5 rounded-xl bg-surface-cream border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
             <p id="modalPickupTimeError" class="hidden text-[10px] text-primary font-semibold mt-1"></p>
-=======
-            <label class="block text-xs font-semibold text-espresso-deep mb-1">Jam Pengambilan (WIB)</label>
-            <input type="hidden" name="pickup_time" id="modalPickupTime" value=""/>
-            <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl bg-surface-cream border border-border-delicate focus-within:ring-2 focus-within:ring-rose-accent min-h-[38px]">
-              <div class="flex items-center gap-1.5 flex-1 min-w-0">
-                <select id="modalPickupHour" onchange="onPickupHourChange('modal')" class="w-full px-2 py-1 rounded-lg bg-transparent text-xs text-espresso-deep font-semibold focus:outline-none cursor-pointer">
-                  <option value="">Fleksibel</option>
-                </select>
-                <span id="modalPickupSep" class="hidden text-xs font-bold text-sand-neutral select-none">:</span>
-                <select id="modalPickupMinute" onchange="syncPickupHiddenValue('modal')" class="hidden w-16 px-2 py-1 rounded-lg bg-white text-xs text-espresso-deep font-semibold focus:outline-none cursor-pointer">
-                </select>
-              </div>
-              <span id="modalPickupZone" class="hidden px-2 py-0.5 rounded-md bg-blush-soft text-[10px] font-bold text-primary shrink-0 select-none">WIB</span>
-            </div>
->>>>>>> 6a41189ea5e56750bc661d0838df00feff8cef68
           </div>
         </div>
 
@@ -1210,7 +1194,6 @@
     };
   }
 
-<<<<<<< HEAD
   function validatePickupDateAndTime(prefix, resetOnInvalidTime = false) {
     const dateInput = document.getElementById(`${prefix}PickupDate`);
     const timeInput = document.getElementById(`${prefix}PickupTime`);
@@ -1280,156 +1263,19 @@
       errEl.classList.add('hidden');
     }
     return true;
-=======
-  function populatePickupMinutes(prefix, preserveMinute = null) {
-    const dateInput = document.getElementById(`${prefix}PickupDate`);
-    const hourSelect = document.getElementById(`${prefix}PickupHour`);
-    const minSelect = document.getElementById(`${prefix}PickupMinute`);
-    const sepEl = document.getElementById(`${prefix}PickupSep`);
-    const zoneEl = document.getElementById(`${prefix}PickupZone`);
-    if (!hourSelect || !minSelect) return;
-
-    const selectedHourStr = hourSelect.value;
-    if (!selectedHourStr) {
-      hourSelect.classList.remove('w-16', 'bg-surface-cream', 'bg-white');
-      hourSelect.classList.add('w-full', 'bg-transparent');
-      minSelect.classList.add('hidden');
-      if (sepEl) sepEl.classList.add('hidden');
-      if (zoneEl) zoneEl.classList.add('hidden');
-      minSelect.innerHTML = '';
-      syncPickupHiddenValue(prefix);
-      return;
-    }
-
-    hourSelect.classList.remove('w-full', 'bg-transparent');
-    hourSelect.classList.add('w-16', prefix === 'modal' ? 'bg-white' : 'bg-surface-cream');
-
-    const wib = getNowWibParts();
-    const selectedDate = dateInput?.value || wib.dateStr;
-    const isToday = selectedDate === wib.dateStr;
-    const isPastDate = selectedDate < wib.dateStr;
-    const selectedHour = Number(selectedHourStr);
-
-    const saved = parseSavedTime(prefix === 'modal' ? currentEditingPickupTime : null);
-    const currentMinVal = preserveMinute !== null ? preserveMinute : minSelect.value;
-
-    let minMinute = 0;
-    if (isToday && selectedHour === wib.hour) {
-      minMinute = wib.minute + 1;
-    }
-
-    minSelect.innerHTML = '';
-    let selectedSet = false;
-    for (let m = 0; m <= 59; m++) {
-      const mm = String(m).padStart(2, '0');
-      const isSavedMinute = saved && saved.hour === selectedHour && saved.minute === m;
-      if (!isSavedMinute && (isPastDate || m < minMinute)) {
-        continue; // Do not render passed minutes
-      }
-      const opt = document.createElement('option');
-      opt.value = mm;
-      opt.textContent = mm;
-      if (currentMinVal === mm) {
-        opt.selected = true;
-        selectedSet = true;
-      }
-      minSelect.appendChild(opt);
-    }
-
-    if (!selectedSet && minSelect.options.length > 0) {
-      minSelect.options[0].selected = true;
-    }
-
-    minSelect.classList.remove('hidden');
-    if (sepEl) sepEl.classList.remove('hidden');
-    if (zoneEl) zoneEl.classList.remove('hidden');
-    syncPickupHiddenValue(prefix);
-  }
-
-  function syncPickupHiddenValue(prefix) {
-    const hourSelect = document.getElementById(`${prefix}PickupHour`);
-    const minSelect = document.getElementById(`${prefix}PickupMinute`);
-    const hidden = document.getElementById(`${prefix}PickupTime`);
-    if (!hourSelect || !hidden) return;
-
-    if (!hourSelect.value) {
-      hidden.value = '';
-    } else {
-      const mm = (minSelect && minSelect.value) ? minSelect.value : '00';
-      hidden.value = `${hourSelect.value}:${mm}`;
-    }
-  }
-
-  function onPickupHourChange(prefix) {
-    populatePickupMinutes(prefix);
->>>>>>> 6a41189ea5e56750bc661d0838df00feff8cef68
   }
 
   function refreshPickupPicker(prefix, preserveValue = null) {
     const dateInput = document.getElementById(`${prefix}PickupDate`);
-    const hourSelect = document.getElementById(`${prefix}PickupHour`);
-    if (!dateInput || !hourSelect) return;
+    const timeInput = document.getElementById(`${prefix}PickupTime`);
+    if (!dateInput || !timeInput) return;
 
-    const wib = getNowWibParts();
-    let selectedDate = dateInput.value || wib.dateStr;
-    let isToday = selectedDate === wib.dateStr;
-    let isPastDate = selectedDate < wib.dateStr;
+    if (prefix === 'modal' && preserveValue !== null) {
+      const parsed = parseSavedTime(preserveValue);
+      timeInput.value = parsed ? `${parsed.hh}:${parsed.mm}` : '';
+    }
 
-<<<<<<< HEAD
     validatePickupDateAndTime(prefix, false);
-=======
-    let minHour = 5;
-    if (isToday) {
-      minHour = wib.minute >= 59 ? wib.hour + 1 : Math.max(5, wib.hour);
-      if (prefix === 'create' && minHour > 23) {
-        dateInput.min = wib.tomorrowStr;
-        dateInput.value = wib.tomorrowStr;
-        selectedDate = wib.tomorrowStr;
-        isToday = false;
-        isPastDate = false;
-        minHour = 5;
-      }
-    }
-
-    const currentHidden = document.getElementById(`${prefix}PickupTime`)?.value || '';
-    const parsed = parseSavedTime(preserveValue !== null ? preserveValue : currentHidden);
-    const savedForEdit = preserveValue !== null ? parseSavedTime(preserveValue) : null;
-
-    hourSelect.innerHTML = '';
-
-    // Tampilkan opsi Fleksibel di modal edit saat pesanan tersimpan sebagai fleksibel/kosong
-    const isFlexibleValue = preserveValue !== null && (preserveValue === '' || String(preserveValue).trim().toLowerCase() === 'fleksibel');
-    if (prefix === 'modal' && isFlexibleValue) {
-      const defaultOpt = document.createElement('option');
-      defaultOpt.value = '';
-      defaultOpt.textContent = 'Fleksibel';
-      hourSelect.appendChild(defaultOpt);
-    }
-
-    let matchedHour = false;
-
-    for (let h = 5; h <= 23; h++) {
-      const hh = String(h).padStart(2, '0');
-      const isSavedHour = savedForEdit && savedForEdit.hour === h;
-      if (!isSavedHour && (isPastDate || (isToday && h < minHour))) {
-        continue; // Do not show passed hours at all
-      }
-      const opt = document.createElement('option');
-      opt.value = hh;
-      opt.textContent = hh;
-      if (parsed && parsed.hh === hh) {
-        opt.selected = true;
-        matchedHour = true;
-      }
-      hourSelect.appendChild(opt);
-    }
-
-    if (!matchedHour && !(prefix === 'modal' && isFlexibleValue) && hourSelect.options.length > 0) {
-      hourSelect.options[0].selected = true;
-    }
-
-    populatePickupMinutes(prefix, matchedHour && parsed ? parsed.mm : null);
->>>>>>> 6a41189ea5e56750bc661d0838df00feff8cef68
   }
 
   function openOrderDrawer() {

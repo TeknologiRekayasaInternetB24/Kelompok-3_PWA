@@ -370,7 +370,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-espresso-deep mb-1">Kategori Transaksi *</label>
-                <input type="text" name="category" required placeholder="Contoh: Belanja Bahan Baku" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep focus:outline-none focus:ring-2 focus:ring-rose-accent"/>
+                <select name="category" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-delicate text-xs text-espresso-deep font-semibold focus:outline-none focus:ring-2 focus:ring-rose-accent">
+                  <option value="" disabled selected>-- Pilih Kategori Transaksi --</option>
+                  <option value="Penjualan Produk">Penjualan Produk</option>
+                  <option value="Pembelian Bahan Baku">Pembelian Bahan Baku</option>
+                  <option value="Operasional">Operasional</option>
+                  <option value="Packaging">Packaging</option>
+                  <option value="Gaji / Upah">Gaji / Upah</option>
+                  <option value="Transportasi">Transportasi</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-espresso-deep mb-1">Nominal (Rp) *</label>

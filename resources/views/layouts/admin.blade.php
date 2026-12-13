@@ -785,6 +785,40 @@
     });
   </script>
 
+  <!-- Keep non-negative number fields from accepting a minus sign while typing/pasting. -->
+  <script>
+    (() => {
+      const numberInputSelector = 'input[type="number"]';
+
+      const clampNegativeNumber = (input) => {
+        if (input.value === '') return;
+
+        const value = Number(input.value);
+        if (Number.isFinite(value) && value < 0) {
+          input.value = input.min || '0';
+        }
+      };
+
+      document.addEventListener('keydown', (event) => {
+        if (event.target.matches?.(numberInputSelector) && (event.key === '-' || event.key === 'Subtract')) {
+          event.preventDefault();
+        }
+      });
+
+      document.addEventListener('input', (event) => {
+        if (event.target.matches?.(numberInputSelector)) {
+          clampNegativeNumber(event.target);
+        }
+      });
+
+      document.addEventListener('paste', (event) => {
+        if (!event.target.matches?.(numberInputSelector)) return;
+
+        requestAnimationFrame(() => clampNegativeNumber(event.target));
+      });
+    })();
+  </script>
+
   <!-- ADMIN ARTISANAL SCROLL REVEAL ENGINE (Konsisten & Halus di seluruh halaman admin) -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
