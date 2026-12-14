@@ -274,6 +274,10 @@
           </button>
         </form>
 
+        <div class="w-full mt-3 text-center">
+          <a class="text-xs font-semibold text-primary hover:text-on-primary-container transition-colors" href="{{ route('password.request') }}">Lupa kata sandi?</a>
+        </div>
+
         <!-- Back to public -->
         <div class="animate-login-stagger-5 mt-5 pt-4 w-full text-center border-t border-border-delicate">
           <a class="inline-flex items-center gap-1.5 text-xs font-semibold text-sand-neutral hover:text-espresso-deep transition-colors" href="{{ route('etalase') }}">

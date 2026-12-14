@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Support\PublicCatalogCache;
 
 class Product extends Model
 {
@@ -16,6 +17,13 @@ class Product extends Model
     public static function clearActivePromosCache(): void
     {
         static::$activePromosCache = [];
+        PublicCatalogCache::forgetActivePromosForPricing();
+    }
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => PublicCatalogCache::forgetCatalog());
+        static::deleted(fn () => PublicCatalogCache::forgetCatalog());
     }
 
     protected $fillable = [
@@ -78,15 +86,7 @@ class Product extends Model
         $cacheKey = spl_object_id(app()) . '|' . $today;
 
         if (!isset(static::$activePromosCache[$cacheKey])) {
-            static::$activePromosCache[$cacheKey] = Promo::where('is_active', true)
-                ->where(function ($q) use ($today) {
-                    $q->whereNull('start_date')->orWhereDate('start_date', '<=', $today);
-                })
-                ->where(function ($q) use ($today) {
-                    $q->whereNull('end_date')->orWhereDate('end_date', '>=', $today);
-                })
-                ->latest()
-                ->get();
+            static::$activePromosCache[$cacheKey] = PublicCatalogCache::activePromosForPricing();
         }
 
         $promos = static::$activePromosCache[$cacheKey];

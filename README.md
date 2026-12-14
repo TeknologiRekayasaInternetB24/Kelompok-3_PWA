@@ -196,6 +196,35 @@ Untuk menjalankan pengujian otomatis aplikasi:
 php artisan test
 ```
 
+### Menyiapkan Database Staging
+
+Seeder staging memakai database aplikasi yang sedang aktif sebagai **target**. Pastikan target staging berbeda dari database sumber sebelum menjalankan migrasi atau seeder.
+
+Untuk staging lokal berbasis SQLite, buat database terpisah dan arahkan konfigurasi seperti berikut pada `.env` lokal:
+
+```env
+DB_CONNECTION=sqlite
+DB_DATABASE=database/staging.sqlite
+
+STAGING_SOURCE_DB_CONNECTION=sqlite
+STAGING_SOURCE_DB_DATABASE=database/database.sqlite
+```
+
+Buat file `database/staging.sqlite`, lalu jalankan migrasi dan seeder staging:
+
+```bash
+php artisan migrate
+php artisan db:seed --class="Database\Seeders\StagingDatabaseSeeder"
+```
+
+Seeder menyalin baris `users`, `categories`, `products`, dan `tags` dari database sumber, termasuk path gambar produk. ID dipertahankan agar relasi kategori dan produk tetap cocok. Data pesanan, pelanggan (tersimpan pada pesanan), promo, transaksi, bahan, pergerakan stok, dan pengumuman dibuat sebagai data contoh berbahasa Indonesia untuk pengujian. Seeder tidak menulis ke database sumber.
+
+Untuk staging hosting, gunakan database PostgreSQL khusus sebagai `DB_DATABASE`. Arahkan `STAGING_SOURCE_DB_CONNECTION=pgsql` dan `STAGING_SOURCE_DB_*` ke database utama. Gunakan kredensial baca saja untuk koneksi sumber, dan simpan nilainya sebagai environment variables privat pada deployment preview/staging. Jangan memakai database produksi sebagai target migrasi.
+
+### Mengukur Waktu Respons Katalog
+
+Gunakan `scripts/measure-public-load.ps1` sebelum dan sesudah perubahan performa dengan URL, server, dan jumlah request yang sama. Cara menjalankan serta hasil benchmark cache lokal dicatat di [docs/public-cache-benchmark.md](docs/public-cache-benchmark.md).
+
 ## Pengembang
 
 **Kelompok 3 – Praktikum Pemrograman Web dan Aplikasi**

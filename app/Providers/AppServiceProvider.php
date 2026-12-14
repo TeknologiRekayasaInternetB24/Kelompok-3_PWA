@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Models\Announcement;
+use App\Support\PublicCatalogCache;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -34,9 +34,7 @@ class AppServiceProvider extends ServiceProvider
 
             try {
                 if (Schema::hasTable('announcements')) {
-                    $activeAnnouncements = Announcement::where('is_active', true)
-                        ->orderBy('created_at', 'desc')
-                        ->get();
+                    $activeAnnouncements = PublicCatalogCache::announcements();
                     $isStoreHoliday = $activeAnnouncements->contains('type', 'libur');
                 }
             } catch (\Throwable $e) {
