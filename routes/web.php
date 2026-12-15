@@ -27,6 +27,11 @@ Route::get('/promo-alias', fn() => redirect()->route('promo.public'))->name('pro
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+
+    // Two-Factor Authentication (OTP Email)
+    Route::get('/verify-otp', [AuthController::class, 'showVerifyOtp'])->name('otp.verify');
+    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->name('otp.verify.post');
+    Route::post('/resend-otp', [AuthController::class, 'resendOtp'])->name('otp.resend');
 });
 Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
 
