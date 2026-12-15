@@ -183,10 +183,6 @@ Apabila API key tidak tersedia atau layanan AI tidak dapat digunakan, aplikasi t
 
 Setelah menjalankan `php artisan migrate --seed`, akun berikut dapat digunakan apabila data akun bawaan masih tersedia pada seeder:
 
-| Peran | Username | Email | Password |
-|---|---|---|---|
-| Owner | `yosy` | `owner@ayebouquet.com` | `password` |
-| Karyawan | `siti` | `siti@ayebouquet.com` | `password` |
 
 Akun tersebut ditujukan untuk pengujian lokal. Jangan menggunakan kredensial bawaan untuk lingkungan produksi.
 
