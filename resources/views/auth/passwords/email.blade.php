@@ -31,6 +31,8 @@
       <button type="submit" class="w-full rounded-full bg-[#944745] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#662423]">Kirim tautan reset</button>
     </form>
 
+    <p class="mt-4 text-center text-sm">Atau <a class="font-semibold text-[#944745] hover:underline" href="{{ route('password.otp.request') }}">reset menggunakan kode OTP</a>.</p>
+
     <p class="mt-5 text-center text-sm"><a class="font-semibold text-[#944745] hover:underline" href="{{ route('login') }}">Kembali ke halaman masuk</a></p>
   </main>
 </body>
