@@ -23,15 +23,17 @@ Route::post('/ai/recommendation-advice', [AiAssistantController::class, 'generat
 Route::get('/promo', [PublicCatalogController::class, 'promos'])->name('promo.public');
 Route::get('/promo-alias', fn() => redirect()->route('promo.public'))->name('promo');
 
-// Auth Routes (Guest Only for login)
+// Auth Routes (Guest Only for login & forgot password)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
-    // Two-Factor Authentication (OTP Email)
-    Route::get('/verify-otp', [AuthController::class, 'showVerifyOtp'])->name('otp.verify');
-    Route::post('/verify-otp', [AuthController::class, 'verifyOtp'])->name('otp.verify.post');
-    Route::post('/resend-otp', [AuthController::class, 'resendOtp'])->name('otp.resend');
+    // Lupa Password via OTP Email
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetOtp'])->name('password.email');
+    Route::get('/reset-password', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+    Route::post('/forgot-password/resend', [AuthController::class, 'resendResetOtp'])->name('password.resend');
 });
 Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
 

@@ -6,6 +6,7 @@ use App\Mail\TwoFactorOtpMail;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -50,29 +51,21 @@ class AuthController extends Controller
         $fieldType = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
         $credentials[$fieldType] = $loginInput;
 
-        // Validasi kredensial tanpa langsung membuat sesi login permanen
-        if (Auth::validate($credentials)) {
-            $user = User::where($fieldType, $loginInput)->first();
+        if (Auth::attempt($credentials, false)) {
+            RateLimiter::clear($throttleKey);
+            RateLimiter::clear($ipThrottleKey);
+            $request->session()->regenerate();
+            $user = Auth::user();
 
             if (!$user->is_active) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
                 return back()->withErrors(['username' => 'Akun Anda dinonaktifkan oleh pemilik toko.']);
             }
 
-            if (empty($user->email)) {
-                return back()->withErrors(['username' => 'Akun pengelola ini belum memiliki alamat email untuk menerima kode OTP.']);
-            }
-
-            RateLimiter::clear($throttleKey);
-            RateLimiter::clear($ipThrottleKey);
-
-            // Generate 6 digit OTP & simpan ke database (berlaku 5 menit)
-            $this->generateAndSendOtp($user);
-
-            // Simpan ID user sementara di session untuk tahap verifikasi OTP
-            $request->session()->put('2fa:user:id', $user->id);
-
-            return redirect()->route('otp.verify')
-                ->with('info', 'Kode verifikasi 6 digit telah dikirim ke email ' . $this->maskEmail($user->email) . '.');
+            return redirect()->intended(route('admin.dashboard'))
+                ->with('success', 'Selamat datang kembali, ' . $user->name . ' (' . ucfirst($user->role) . ')');
         }
 
         RateLimiter::hit($throttleKey, 60);
@@ -83,76 +76,145 @@ class AuthController extends Controller
         ])->withInput($request->only('username'));
     }
 
-    public function showVerifyOtp(Request $request)
+    // =========================================================
+    // FITUR LUPA PASSWORD (VERIFIKASI OTP EMAIL)
+    // =========================================================
+
+    public function showForgotPassword()
     {
-        if (!$request->session()->has('2fa:user:id')) {
-            return redirect()->route('login')->with('error', 'Silakan masukkan username dan kata sandi terlebih dahulu.');
-        }
+        return view('auth.forgot-password');
+    }
 
-        $user = User::find($request->session()->get('2fa:user:id'));
+    public function sendResetOtp(Request $request)
+    {
+        $request->validate([
+            'account' => 'required|string',
+        ], [
+            'account.required' => 'Masukkan username atau email pengelola yang terdaftar.',
+        ]);
+
+        $throttleKey = 'forgot-pwd|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            return back()->withErrors([
+                'account' => 'Terlalu banyak permintaan reset sandi. Coba lagi dalam ' . $seconds . ' detik.',
+            ])->withInput();
+        }
+        RateLimiter::hit($throttleKey, 60);
+
+        $input = trim($request->input('account'));
+        $fieldType = filter_var($input, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $user = User::where($fieldType, $input)->first();
+
         if (!$user) {
-            $request->session()->forget('2fa:user:id');
-            return redirect()->route('login');
+            return back()->withErrors([
+                'account' => 'Username atau email tidak ditemukan dalam daftar pengelola toko.',
+            ])->withInput();
         }
 
-        return view('auth.verify-otp', [
+        if (!$user->is_active) {
+            return back()->withErrors([
+                'account' => 'Akun ini sedang dinonaktifkan oleh pemilik toko.',
+            ])->withInput();
+        }
+
+        if (empty($user->email)) {
+            return back()->withErrors([
+                'account' => 'Akun ini belum memiliki alamat email terdaftar. Hubungi pemilik toko untuk reset manual.',
+            ])->withInput();
+        }
+
+        $this->generateAndSendOtp($user);
+        $request->session()->put('reset_password:user_id', $user->id);
+
+        return redirect()->route('password.reset')
+            ->with('info', 'Kode OTP 6 digit telah dikirim ke email ' . $this->maskEmail($user->email) . '.');
+    }
+
+    public function showResetPassword(Request $request)
+    {
+        $userId = $request->session()->get('reset_password:user_id');
+        if (!$userId) {
+            return redirect()->route('password.request')
+                ->with('error', 'Masukkan username atau email Anda terlebih dahulu.');
+        }
+
+        $user = User::find($userId);
+        if (!$user) {
+            $request->session()->forget('reset_password:user_id');
+            return redirect()->route('password.request');
+        }
+
+        return view('auth.reset-password', [
             'maskedEmail' => $this->maskEmail($user->email),
         ]);
     }
 
-    public function verifyOtp(Request $request)
+    public function resetPassword(Request $request)
     {
         $request->validate([
             'otp_code' => 'required|digits:6',
+            'password' => 'required|string|min:6|confirmed',
         ], [
-            'otp_code.required' => 'Masukkan 6 digit kode verifikasi dari email Anda.',
-            'otp_code.digits' => 'Kode verifikasi harus berupa 6 digit angka.',
+            'otp_code.required' => 'Masukkan 6 digit kode OTP dari email Anda.',
+            'otp_code.digits' => 'Kode OTP harus berupa 6 digit angka.',
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi baru minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
         ]);
 
-        $userId = $request->session()->get('2fa:user:id');
+        $userId = $request->session()->get('reset_password:user_id');
         if (!$userId) {
-            return redirect()->route('login')->with('error', 'Sesi verifikasi berakhir. Silakan masuk kembali.');
+            return redirect()->route('password.request')
+                ->with('error', 'Sesi reset sandi telah berakhir. Silakan ulangi permintaan.');
         }
 
         $user = User::find($userId);
         if (!$user || !$user->is_active) {
-            $request->session()->forget('2fa:user:id');
-            return redirect()->route('login')->with('error', 'Akun tidak ditemukan atau telah dinonaktifkan.');
+            $request->session()->forget('reset_password:user_id');
+            return redirect()->route('login')->with('error', 'Akun tidak ditemukan atau dinonaktifkan.');
         }
 
         if (!$user->two_factor_code || !$user->two_factor_expires_at || now()->gt($user->two_factor_expires_at)) {
-            return back()->withErrors(['otp_code' => 'Kode OTP sudah kedaluwarsa (lebih dari 5 menit). Silakan klik Kirim Ulang Kode.']);
+            return back()->withErrors([
+                'otp_code' => 'Kode OTP sudah kedaluwarsa (lebih dari 5 menit). Silakan klik Kirim Ulang Kode.',
+            ]);
         }
 
         if ($request->input('otp_code') !== $user->two_factor_code) {
-            return back()->withErrors(['otp_code' => 'Kode OTP yang Anda masukkan tidak sesuai. Periksa kembali email Anda.']);
+            return back()->withErrors([
+                'otp_code' => 'Kode OTP yang Anda masukkan tidak sesuai. Periksa kembali email Anda.',
+            ]);
         }
 
-        // Bersihkan kode OTP & sesi sementara, lalu login penuh
+        $newPassword = $request->input('password');
+
         $user->forceFill([
+            'password' => $newPassword,
+            'encrypted_password' => Crypt::encryptString($newPassword),
             'two_factor_code' => null,
             'two_factor_expires_at' => null,
         ])->save();
 
-        $request->session()->forget('2fa:user:id');
-        Auth::login($user, false);
-        $request->session()->regenerate();
+        $request->session()->forget('reset_password:user_id');
 
-        return redirect()->intended(route('admin.dashboard'))
-            ->with('success', 'Selamat datang kembali, ' . $user->name . ' (' . ucfirst($user->role) . ')');
+        return redirect()->route('login')
+            ->with('success', 'Kata sandi berhasil diperbarui! Silakan masuk menggunakan kata sandi baru Anda.');
     }
 
-    public function resendOtp(Request $request)
+    public function resendResetOtp(Request $request)
     {
-        $userId = $request->session()->get('2fa:user:id');
+        $userId = $request->session()->get('reset_password:user_id');
         if (!$userId) {
-            return redirect()->route('login');
+            return redirect()->route('password.request');
         }
 
-        $throttleKey = 'resend-otp|' . $userId;
+        $throttleKey = 'resend-reset-otp|' . $userId;
         if (RateLimiter::tooManyAttempts($throttleKey, 3)) {
             $seconds = RateLimiter::availableIn($throttleKey);
-            return back()->withErrors(['otp_code' => 'Tunggu ' . $seconds . ' detik sebelum meminta kirim ulang kode OTP.']);
+            return back()->withErrors([
+                'otp_code' => 'Tunggu ' . $seconds . ' detik sebelum meminta kirim ulang kode OTP.',
+            ]);
         }
         RateLimiter::hit($throttleKey, 60);
 
@@ -161,7 +223,7 @@ class AuthController extends Controller
             $this->generateAndSendOtp($user);
         }
 
-        return back()->with('info', 'Kode verifikasi baru telah dikirim ke email Anda.');
+        return back()->with('info', 'Kode OTP baru telah dikirim ke email Anda.');
     }
 
     public function logout(Request $request)
