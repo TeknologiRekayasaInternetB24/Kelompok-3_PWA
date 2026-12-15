@@ -1,6 +1,8 @@
 #!/bin/sh
 set -e
 
+mkdir -p /tmp/views
+
 if php artisan migrate --force; then
     USER_COUNT=$(php -r '
         require "vendor/autoload.php";
