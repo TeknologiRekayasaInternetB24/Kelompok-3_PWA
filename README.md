@@ -8,9 +8,10 @@ Proyek ini dikembangkan untuk membantu digitalisasi pengelolaan usaha, mulai dar
 
 Website dapat diakses melalui tautan berikut:
 
-- **Website Publik:** [https://aye-bouquet-3.vercel.app/]
+- **Production (`main`):** [https://aye-bouquet.vercel.app](https://aye-bouquet.vercel.app)
+- **Staging (`staging`):** [https://aye-bouquet-staging.vercel.app](https://aye-bouquet-staging.vercel.app)
 
-Website telah ditempatkan pada server hosting sehingga dapat diakses melalui browser tanpa perlu melakukan instalasi aplikasi secara lokal.
+Website telah ditempatkan pada server hosting (Vercel Container + Supabase PostgreSQL) sehingga dapat diakses langsung melalui browser tanpa perlu melakukan instalasi aplikasi secara lokal.
 
 ## Fitur Utama
 
@@ -44,12 +45,13 @@ Sistem administrasi menyediakan fitur pengelolaan usaha dengan pembagian hak aks
 
 ### 3. Teknologi yang Digunakan
 
-- **Backend:** Laravel
-- **Frontend:** Blade Template
-- **Database:** SQLite
+- **Backend:** Laravel (PHP 8.4)
+- **Frontend:** Blade Template & Tailwind CSS
+- **Database:** SQLite (Pengembangan Lokal) & PostgreSQL / Supabase (Staging & Produksi)
 - **AI Integration:** Groq API
-- **Dependency Management:** Composer
-- **Version Control:** Git
+- **Deployment:** Docker (FrankenPHP + Caddy) pada Vercel (Zero-Downtime Deployment)
+- **Dependency Management:** Composer & NPM
+- **Version Control:** Git & GitHub (Branch `main` & `staging`)
 
 ### 4. Struktur Sistem
 
@@ -110,8 +112,8 @@ Bagian ini ditujukan bagi developer yang ingin menjalankan, mempelajari, atau me
 1. Clone repository dan masuk ke direktori proyek.
 
    ```bash
-   git clone <URL_REPOSITORY>
-   cd aye-bouquet
+   git clone https://github.com/TeknologiRekayasaInternetB24/Kelompok-3_PWA.git
+   cd Kelompok-3_PWA
    ```
 
 2. Instal dependensi.
