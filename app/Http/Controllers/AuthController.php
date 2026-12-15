@@ -127,7 +127,7 @@ class AuthController extends Controller
         $this->generateAndSendOtp($user);
         $request->session()->put('reset_password:user_id', $user->id);
 
-        return redirect()->route('password.reset')
+        return redirect()->route('password.otp.reset')
             ->with('info', 'Kode OTP 6 digit telah dikirim ke email ' . $this->maskEmail($user->email) . '.');
     }
 
@@ -135,14 +135,14 @@ class AuthController extends Controller
     {
         $userId = $request->session()->get('reset_password:user_id');
         if (!$userId) {
-            return redirect()->route('password.request')
+            return redirect()->route('password.otp.request')
                 ->with('error', 'Masukkan username atau email Anda terlebih dahulu.');
         }
 
         $user = User::find($userId);
         if (!$user) {
             $request->session()->forget('reset_password:user_id');
-            return redirect()->route('password.request');
+            return redirect()->route('password.otp.request');
         }
 
         return view('auth.reset-password', [
@@ -165,7 +165,7 @@ class AuthController extends Controller
 
         $userId = $request->session()->get('reset_password:user_id');
         if (!$userId) {
-            return redirect()->route('password.request')
+            return redirect()->route('password.otp.request')
                 ->with('error', 'Sesi reset sandi telah berakhir. Silakan ulangi permintaan.');
         }
 
@@ -206,7 +206,7 @@ class AuthController extends Controller
     {
         $userId = $request->session()->get('reset_password:user_id');
         if (!$userId) {
-            return redirect()->route('password.request');
+            return redirect()->route('password.otp.request');
         }
 
         $throttleKey = 'resend-reset-otp|' . $userId;

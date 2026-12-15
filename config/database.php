@@ -99,6 +99,23 @@ return [
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 
+        // Read-only source used by StagingDatabaseSeeder to copy catalog and user data.
+        'staging_source' => [
+            'driver' => env('STAGING_SOURCE_DB_CONNECTION', 'sqlite'),
+            'url' => env('STAGING_SOURCE_DB_URL'),
+            'database' => env('STAGING_SOURCE_DB_DATABASE', database_path('database.sqlite')),
+            'host' => env('STAGING_SOURCE_DB_HOST', '127.0.0.1'),
+            'port' => env('STAGING_SOURCE_DB_PORT', '5432'),
+            'username' => env('STAGING_SOURCE_DB_USERNAME'),
+            'password' => env('STAGING_SOURCE_DB_PASSWORD'),
+            'charset' => env('STAGING_SOURCE_DB_CHARSET', 'utf8'),
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'search_path' => env('STAGING_SOURCE_DB_SEARCH_PATH', 'public'),
+            'sslmode' => env('STAGING_SOURCE_DB_SSLMODE', 'prefer'),
+            'foreign_key_constraints' => true,
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DB_URL'),

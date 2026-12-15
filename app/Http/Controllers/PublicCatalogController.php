@@ -4,8 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
-use App\Models\Promo;
-use App\Models\Tag;
+use App\Support\PublicCatalogCache;
 use Illuminate\Http\Request;
 
 class PublicCatalogController extends Controller
@@ -16,48 +15,32 @@ class PublicCatalogController extends Controller
         $search = trim((string) $request->query('cari', ''));
         $maxPrice = $request->query('max_harga');
 
-        $categories = Category::where('is_active', true)
-            ->orderBy('display_order', 'asc')
-            ->withCount('products')
-            ->get();
+        $categories = PublicCatalogCache::categories();
+        $allActiveProducts = PublicCatalogCache::products();
+        $promos = PublicCatalogCache::promos();
 
-        $productsQuery = Product::where('status', '!=', 'habis')
-            ->with('category');
+        $productsQuery = $allActiveProducts->filter(function (Product $product) use ($selectedCategory, $search, $maxPrice) {
+            if ($selectedCategory && $product->category?->slug !== $selectedCategory) {
+                return false;
+            }
 
-        if ($selectedCategory) {
-            $productsQuery->whereHas('category', function ($q) use ($selectedCategory) {
-                $q->where('slug', $selectedCategory);
-            });
-        }
+            if ($search !== '') {
+                $categoryName = $product->category?->name ?? '';
+                $matchesSearch = stripos($product->name, $search) !== false
+                    || stripos((string) $product->description, $search) !== false
+                    || stripos((string) $product->tags, $search) !== false
+                    || stripos($categoryName, $search) !== false;
 
-        if ($search !== '') {
-            $productsQuery->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhere('tags', 'like', "%{$search}%")
-                  ->orWhereHas('category', function ($catQ) use ($search) {
-                      $catQ->where('name', 'like', "%{$search}%");
-                  });
-            });
-        }
+                if (!$matchesSearch) {
+                    return false;
+                }
+            }
 
-        if ($maxPrice && is_numeric($maxPrice)) {
-            $productsQuery->where('price', '<=', $maxPrice);
-        }
-
-        $today = now()->startOfDay()->format('Y-m-d');
-        $promos = Promo::where('is_active', true)
-            ->where(function ($q) use ($today) {
-                $q->whereNull('end_date')->orWhereDate('end_date', '>=', $today);
-            })
-            ->get();
+            return !($maxPrice && is_numeric($maxPrice)) || $product->price <= (int) $maxPrice;
+        });
 
         // 1. Koleksi Produk Flash Sale Khusus (Hanya tampil jika tidak sedang menggunakan kata kunci pencarian)
         if ($search === '') {
-            $allActiveProducts = Product::where('status', '!=', 'habis')
-                ->with('category')
-                ->get();
-
             $flashSaleProducts = $allActiveProducts->filter(function ($prod) {
                 return $prod->discount_badge !== null;
             })->shuffle();
@@ -66,14 +49,16 @@ class PublicCatalogController extends Controller
 
             // Filter Katalog Reguler (Tidak dobel: produk yang sudah di Flash Sale dikeluarkan dari bawah)
             if (!empty($flashSaleIds)) {
-                $productsQuery->whereNotIn('id', $flashSaleIds);
+                $productsQuery = $productsQuery->reject(fn (Product $product) => in_array($product->id, $flashSaleIds, true));
             }
         } else {
             $flashSaleProducts = collect();
         }
 
         // Produk Favorit tetap diprioritaskan di atas, namun posisi sesama favorit maupun produk reguler otomatis diacak (dinamis) setiap reload
-        $products = $productsQuery->orderByDesc('is_featured')->inRandomOrder()->get();
+        $products = $productsQuery->where('is_featured', true)->shuffle()
+            ->concat($productsQuery->where('is_featured', false)->shuffle())
+            ->values();
 
         return view('public.etalase', compact('categories', 'products', 'promos', 'flashSaleProducts', 'selectedCategory', 'search', 'maxPrice'));
     }
@@ -224,14 +209,7 @@ class PublicCatalogController extends Controller
 
     public function promos()
     {
-        $today = now('Asia/Jakarta')->toDateString();
-        $promos = Promo::with(['product', 'category'])
-            ->where('is_active', true)
-            ->where(function ($q) use ($today) {
-                $q->whereNull('end_date')->orWhereDate('end_date', '>=', $today);
-            })
-            ->latest()
-            ->get();
+        $promos = PublicCatalogCache::promos();
 
         return view('public.promos', compact('promos'));
     }

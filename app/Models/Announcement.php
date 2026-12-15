@@ -2,12 +2,19 @@
 
 namespace App\Models;
 
+use App\Support\PublicCatalogCache;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Announcement extends Model
 {
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => PublicCatalogCache::forgetAnnouncements());
+        static::deleted(fn () => PublicCatalogCache::forgetAnnouncements());
+    }
 
     protected $fillable = [
         'title',

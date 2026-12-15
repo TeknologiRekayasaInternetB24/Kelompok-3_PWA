@@ -72,7 +72,7 @@
           </div>
         @endif
 
-        <form class="w-full flex flex-col gap-3.5" method="POST" action="{{ route('password.update') }}" id="resetForm" autocomplete="off">
+        <form class="w-full flex flex-col gap-3.5" method="POST" action="{{ route('password.otp.update') }}" id="resetForm" autocomplete="off">
           @csrf
           <input type="hidden" name="otp_code" id="otpHiddenInput"/>
 
@@ -118,7 +118,7 @@
         </form>
 
         <div class="mt-4 flex flex-col items-center gap-2 w-full text-center">
-          <form method="POST" action="{{ route('password.resend') }}">
+          <form method="POST" action="{{ route('password.otp.resend') }}">
             @csrf
             <button type="submit" class="text-xs font-semibold text-primary hover:underline cursor-pointer">
               Tidak menerima kode? Kirim Ulang OTP

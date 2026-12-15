@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicCatalogController;
+use App\Http\Controllers\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
 // Public Routes
@@ -28,12 +29,18 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 
+    // Reset password via the existing email link flow.
+    Route::get('/lupa-password', [PasswordResetController::class, 'requestForm'])->name('password.request');
+    Route::post('/lupa-password', [PasswordResetController::class, 'sendLink'])->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'resetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
+
     // Lupa Password via OTP Email
-    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
-    Route::post('/forgot-password', [AuthController::class, 'sendResetOtp'])->name('password.email');
-    Route::get('/reset-password', [AuthController::class, 'showResetPassword'])->name('password.reset');
-    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
-    Route::post('/forgot-password/resend', [AuthController::class, 'resendResetOtp'])->name('password.resend');
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.otp.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetOtp'])->name('password.otp.email');
+    Route::get('/reset-password-otp', [AuthController::class, 'showResetPassword'])->name('password.otp.reset');
+    Route::post('/reset-password-otp', [AuthController::class, 'resetPassword'])->name('password.otp.update');
+    Route::post('/forgot-password/resend', [AuthController::class, 'resendResetOtp'])->name('password.otp.resend');
 });
 Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
 

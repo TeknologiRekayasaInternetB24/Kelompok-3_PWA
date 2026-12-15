@@ -69,7 +69,7 @@
           </div>
         @endif
 
-        <form class="w-full flex flex-col gap-4" method="POST" action="{{ route('password.email') }}">
+        <form class="w-full flex flex-col gap-4" method="POST" action="{{ route('password.otp.email') }}">
           @csrf
           <div class="rounded-2xl p-4 sm:p-5 border border-[#E7D9CE]" style="background: linear-gradient(145deg, #FCF8F3 0%, #FAF1E7 58%, #FDF3EE 100%);">
             <label class="text-xs font-semibold text-espresso-deep flex items-center gap-1.5 mb-1.5" for="account">
@@ -85,6 +85,11 @@
           </button>
         </form>
 
+        <p class="mt-4 text-center text-xs text-sand-neutral">
+          Ingin menerima tautan reset lewat email?
+          <a class="font-semibold text-primary hover:underline" href="{{ route('password.request') }}">Gunakan metode tautan email</a>
+        </p>
+
         <div class="mt-5 pt-4 w-full text-center border-t border-border-delicate">
           <a class="inline-flex items-center gap-1.5 text-xs font-semibold text-sand-neutral hover:text-espresso-deep transition-colors" href="{{ route('login') }}">
             <span class="material-symbols-outlined text-sm">west</span>
@@ -96,4 +101,3 @@
   </main>
 </body>
 </html>
-'@ | Set-Content -Path "resources\views\auth\forgot-password.blade.php" -Encoding UTF8; php artisan view:clear

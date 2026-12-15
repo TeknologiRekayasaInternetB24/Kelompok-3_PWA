@@ -226,7 +226,7 @@
                   <span class="material-symbols-outlined text-primary text-base">lock</span>
                   <span>Kata Sandi</span>
                 </label>
-                <a href="{{ route('password.request') }}" class="text-[11px] font-semibold text-primary hover:underline">
+                <a href="{{ route('password.otp.request') }}" class="text-[11px] font-semibold text-primary hover:underline">
                   Lupa kata sandi?
                 </a>
               </div>

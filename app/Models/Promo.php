@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PublicCatalogCache;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,8 +13,14 @@ class Promo extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn () => Product::clearActivePromosCache());
-        static::deleted(fn () => Product::clearActivePromosCache());
+        static::saved(function () {
+            Product::clearActivePromosCache();
+            PublicCatalogCache::forgetCatalog();
+        });
+        static::deleted(function () {
+            Product::clearActivePromosCache();
+            PublicCatalogCache::forgetCatalog();
+        });
     }
 
     protected $fillable = [
