@@ -235,7 +235,7 @@ Gunakan `scripts/measure-public-load.ps1` sebelum dan sesudah perubahan performa
 |---|---|---|
 | Deni Andriansyah | 2424600042 | Team Leader |
 | M. Reza Dwi Saputra | 2424600031 | Developer |
-| Dewangga Ado Saputra | 2424600039 | Developer |
+| Dewangga Adi Saputra | 2424600039 | Developer |
 
 **Mitra:** AYE Bouquet & Gift Pati
 
