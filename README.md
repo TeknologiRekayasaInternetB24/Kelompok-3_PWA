@@ -4,12 +4,13 @@ Website katalog dan sistem manajemen usaha untuk **AYE Bouquet & Gift**, sebuah 
 
 Proyek ini dikembangkan untuk membantu digitalisasi pengelolaan usaha, mulai dari penyajian informasi produk kepada pelanggan hingga pengelolaan pesanan, persediaan bahan, dan administrasi usaha.
 
-## Akses Website
+## Akses Website & Dokumentasi
 
-Website dapat diakses melalui tautan berikut:
+Website dan dokumentasi proyek dapat diakses melalui tautan berikut:
 
 - **Production (`main`):** [https://aye-bouquet.vercel.app](https://aye-bouquet.vercel.app)
 - **Staging (`staging`):** [https://aye-bouquet-staging.vercel.app](https://aye-bouquet-staging.vercel.app)
+- **Dokumentasi Lengkap (Google Drive):** [Lihat Folder Dokumentasi Proyek](https://drive.google.com/drive/folders/1_GYeae-o6SM7TdyF_PghystTzS7ezYiI?usp=sharing) — *untuk melihat dokumentasi proyek secara lebih lengkap (laporan, bukti pengujian, presentasi, dan lampiran lainnya).*
 
 Website telah ditempatkan pada server hosting (Vercel Container + Supabase PostgreSQL) sehingga dapat diakses langsung melalui browser tanpa perlu melakukan instalasi aplikasi secara lokal.
 
